@@ -1,0 +1,8 @@
+* text=auto
+*.pdf binary
+*.zip binary
+code/model/** -text
+code/benchmarks/*.json -text
+code/benchmarks/static_tube.py -text
+code/benchmarks/hot_reference.py -text
+code/benchmarks/verify_reference.py -text

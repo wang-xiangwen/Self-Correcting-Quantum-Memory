@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.lake/
+replay-work/
+figure-output/
+paper/main.bbl
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fdb_latexmk
+paper/*.fls
+paper/mainNotes.bib

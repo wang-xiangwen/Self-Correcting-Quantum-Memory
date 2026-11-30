@@ -1,0 +1,819 @@
+\section{Static winding rate and protection at twice that rate}
+\label{sr:app}
+
+Write $\gamma=\gamma_0$ for the common rate cap in the protection estimate. We retain the same physical face labels, physical correction, and logical source of
+Appendix~\ref{le:app}. Fix $w>w_c$ and $x=e^{-w}$. The explicit
+deep-cold certificates below are used only at $x\le 1/8$, where
+$a_x=8x$.
+In one actual check graph
+$G_L=(\mathbb Z/L\mathbb Z)^4$, write
+\begin{equation}
+ \begin{gathered}
+ Z_h(L)=\sum_{\substack{\partial s=0\\\lbrack s\rbrack=h}}x^{|s|},\qquad
+ R_L=Z_{e_1}(L)/Z_0(L),\\
+ \pi_{0,L}(s)=x^{|s|}/Z_0(L),\quad [s]=0.
+ \end{gathered}
+ \label{sr:eq:partitions}
+\end{equation}
+The four-bit label $h$ is total syndrome homology, not the twelve-bit
+logical Pauli label. Nonzero-$h$ sums below are static auxiliary
+objects; the physical initialization stays in the two zero-total
+homology sectors.
+
+\begin{theorem}[An independent all-integer static rate]
+\label{sr:thm:rate}
+The limit
+\begin{equation}
+ \tau_{\rm hom}=-\lim_{L\to\infty}L^{-1}\log R_L
+ \label{sr:eq:rate-definition}
+\end{equation}
+exists through all integer sizes and is positive. It equals the axial
+mass of the infinite-volume free Ising model at coupling
+$\beta_I=\operatorname{artanh}x$. More explicitly, let
+\[
+ B_{n,m}=\{-m,\ldots,n+m\}\times\{-m,\ldots,m\}^3
+\]
+with free nearest-neighbor edges, and let $t_{n,m}$ be its $q=2$ FK
+connection probability between $0$ and $ne_1$, at $p=2x/(1+x)$. Then
+\begin{equation}
+ \tau_{\rm hom}=\inf_{n,m\ge1}\frac{-\log t_{n,m}}n.
+ \label{sr:eq:finite-characterization}
+\end{equation}
+This characterization is independent of physical lifetimes. For
+$x\le1/8$ it also gives $\eta_\sharp(x)\le2\tau_{\rm hom}$, with
+$\eta_\sharp(x)$ as in Eq.~\eqref{le:eq:rates}.
+\end{theorem}
+
+The notation \(\tau_{\rm hom}\) emphasizes the definition by
+finite-volume partition sums. Theorem~\ref{sr:thm:rate} identifies
+this rate with \(1/\xi\) at the stated Ising coupling.
+
+\begin{theorem}[Native protection at the static rate]
+\label{sr:thm:protection}
+For every fixed $0<\epsilon_0<\crep$, separately for
+$X=\DD$ and $X=\mathrm{opt}$,
+\begin{equation}
+ \liminf_{L\to\infty}
+ \frac{\log[\gamma\Tmem{X}(L;\epsilon_0)]}{L}
+ \ge2\tau_{\rm hom}.
+ \label{sr:eq:protection-rate}
+\end{equation}
+The source is the original six-logical-qubit thermal frame, errors
+include arbitrary untouched references, and $L$ runs through all
+sufficiently large integers of either parity. All $12L^4$ original
+physical update labels and the size-independent $\gamma$ are retained.
+A finite estimate underlying this statement is
+Eq.~\eqref{sr:eq:finite-protection} below. The theorem is a protection
+lower bound. Appendix~\ref{relay:app} proves the matching upper bound.
+\end{theorem}
+
+\subsection{Finite graphical facts and the independent rate}
+
+For a subgraph $H$ of a torus let $Z_{\rm ev}(H)$ sum all even chains,
+without restricting homology, and retain isolated vertices with factor
+one. On any such graph,
+\begin{equation}
+ Z_0(H)\ge Z_{\rm ev}(H)/16.
+ \label{sr:eq:normalizer}
+\end{equation}
+Indeed expand each weight as
+$x^{|s|}=\sum_{\eta\supseteq s}x^{|\eta|}(1-x)^{|E(H)|-|\eta|}$.
+For fixed $\eta$, its even subgraphs form a binary cycle space.
+The kernel of its homology map has at least one sixteenth of its
+members. Summing this positive expansion proves
+Eq.~\eqref{sr:eq:normalizer}, also for punctured or disconnected graphs.
+
+The finite free Ising two-point function $g_H(a,b)$ has both expansions
+\begin{equation}
+ g_H(a,b)=\frac{\sum_{\partial s=\{a,b\}}x^{|s|}}
+                    {Z_{\rm ev}(H)}
+          =\phi_H^f(a\leftrightarrow b).
+ \label{sr:eq:spin-fk}
+\end{equation}
+The first follows by the spin expansion of
+$e^{\beta_I\sigma_u\sigma_v}$ and the second by its FK expansion.
+Free FK association and subgraph monotonicity apply before homology
+conditioning. These finite facts also follow from its increasing
+single-edge conditional probabilities, $p$ for already connected
+endpoints and $p/[p+2(1-p)]=x$ otherwise. Starting from all edges
+closed, fixed-order heat-bath updates make each finite-time
+configuration an increasing function of independent uniform
+variables; product association follows by the one-variable covariance
+identity and induction. The finite chain converges to its unique FK
+law, so association passes to the limit. Coupled updates on nested
+graphs prove subgraph monotonicity. These are auxiliary finite
+arguments, not physical dynamics or a mixing-time estimate. No
+association of the constrained law $\pi_{0,L}$ is needed.
+
+Let $g(v)$ be the increasing free-box limit of $g_H(0,v)$ on
+$\mathbb Z^4$. Connection-event association gives
+$g(u+v)\ge g(u)g(v)$. Thus $a_n=-\log g(ne_1)$ is subadditive,
+$0\le a_n\le nw$, and division with remainder proves
+\[
+ m_I:=\lim_n a_n/n=\inf_n a_n/n
+       =\inf_{n,m\ge1}[-\log t_{n,m}]/n.
+\]
+In particular $g(ne_1)\le e^{-m_In}$. For any $v$, reflect its three
+coordinates other than a coordinate of maximal absolute value to
+obtain $v'$. Lattice symmetry and the preceding supermultiplicativity
+imply
+\begin{equation}
+ g(v)^2\le g(v+v')\le e^{-2m_I\|v\|_\infty},\qquad
+ g(v)\le e^{-m_I\|v\|_\infty}.
+ \label{sr:eq:all-direction}
+\end{equation}
+These are symmetries of static enumerators, not of decoder ranks or
+finite-size logical-source spectra.
+
+Let $m_L=\lfloor(L-2)/2\rfloor$ and
+$C_L=\{0,\ldots,L-1\}\times\{-m_L,\ldots,m_L\}^3$.
+Write $q_L=\phi_{C_L}^f(0\leftrightarrow(L-1)e_1)$.
+Fix $n,m$. For $L\ge2m+n+1$ put
+$k=\lfloor(L-1-2m)/n\rfloor$ and $r=L-1-2m-kn<n$.
+The $k$ translated free boxes $B_{n,m}$ fit in $C_L$; demand their
+connections and $2m+r$ axis-tail edges. Association, even when these
+boxes overlap, gives
+\begin{equation}
+ q_L\ge x^{2m+r}t_{n,m}^k,\qquad
+ q_L\le g((L-1)e_1).
+ \label{sr:eq:box-rate}
+\end{equation}
+Taking all-integer limits and then the infimum over fixed $n,m$
+shows $-L^{-1}\log q_L\to m_I$.
+
+For completeness the FK-to-even-graph normalizer in this comparison
+can be kept exactly. Choose a uniformly random cycle-space element
+of an FK graph $\omega$. Multiplication by the reciprocal cycle-space
+size cancels its cluster factor and gives weight $x^{|s|}$.
+If the homology-image rank is $r(\omega)\le4$, then
+\begin{equation}
+ R_L=\frac{\mathbb E_\phi[2^{-r(\omega)}
+                 \mathbf1_{\{e_1\in H(\omega)\}}]}
+                {\mathbb E_\phi[2^{-r(\omega)}]}.
+ \label{sr:eq:rank-normalizer}
+\end{equation}
+The graph $C_L$ injects into the torus and omits its closing axis
+edge. Its connection plus that edge gives winding $e_1$; conditional
+on connection the closing edge opens with probability $p=2x/(1+x)$.
+Subgraph monotonicity and Eq.~\eqref{sr:eq:rank-normalizer} yield
+\begin{equation}
+ R_L\ge(p/16)q_L.
+ \label{sr:eq:forward-rate}
+\end{equation}
+
+\subsubsection{Torus-to-free comparison by one edge-orbit test}
+
+We give the reverse comparison, including its normalizer. For a
+finite graph $H$ and a nonnegative integer current $n$ set
+\[
+ w_H(n)=\prod_e\frac{\beta_I^{n_e}}{n_e!},\qquad
+ \mathcal Z_H^B=\sum_{\partial n=B}w_H(n).
+\]
+All sums converge absolutely. The spin expansion gives
+$\mathcal Z_H^{a,b}/\mathcal Z_H^\varnothing=g_H(a,b)$.
+Summing over currents of a fixed parity edge set gives
+$(\cosh\beta_I)^{|E(H)|}x^{|s|}$. A sourceless torus current therefore
+induces the all-homology even-chain law. A chain of homology $e_1$
+has positive support with nonzero integer winding. Denoting this
+support event by $W$ and the normalized sourceless torus-current law
+by $\mathbb P_T^\varnothing$, Eq.~\eqref{sr:eq:normalizer} gives
+\begin{equation}
+ R_L\le16\mathbb P_T^\varnothing(W).
+ \label{sr:eq:current-enlargement}
+\end{equation}
+Here ``sourceless'' means even vertex parity, not zero torus homology.
+
+Put $N=L^4$ and adjoin an independent sourceless current on the free
+lattice graph $F_L=\{-N,\ldots,N\}^4$. For each torus root $a$ explore
+its combined support as follows. Store one lift of each discovered
+torus vertex, initially the lift $0$ of $a$, and a discovery tree.
+Test the first untested torus edge incident to the discovered set,
+using a fixed order and a deterministic tail if both endpoints were
+discovered. If its lift from the stored tail is $e$, with projection
+$f$, inspect only $k_e=m_e+n_f$ and mark the TORUS edge $f$ tested.
+A positive answer discovers its other endpoint if new. If that
+endpoint already has a different stored lift, stop at the first
+collision. A zero answer changes no vertex. Never test a torus edge
+again, including at another lift. Stop without collision if no test
+remains.
+
+At most $N$ vertices are discovered, so all stored lifts have
+$\ell^1$ norm at most $N-1$ and every tested neighbor lies in $F_L$.
+The tested lattice edges project injectively, including zero tests
+and the stopping edge. At a collision let $b,c$ be the old and the
+new lift of its endpoint. Then $b\ne c$, $b-c\in L\mathbb Z^4$.
+The tree path to the stopping edge yields a simple positive-current
+lattice path $P$ from $b$ to $c$ with
+\begin{equation}
+ \partial P=\{b,c\},\qquad \partial\pi_a(P)=0,
+ \qquad \|b-c\|_\infty\ge L.
+ \label{sr:eq:collision-path}
+\end{equation}
+Its only identified torus vertices are its endpoints.
+
+Every torus-current support component with integer winding causes a
+collision from each of its vertices, for every added current. Indeed
+without collision every positive torus edge is eventually tested
+positively, and discovers its neighbor or agrees with its stored
+lift. The entire component would then have a consistent lift, whose
+increments telescope to zero on every closed walk. This contradicts
+its winding. Thus $\mathbb P_T^\varnothing(W)$ is at most the sum of
+collision probabilities over the $L^4$ roots.
+
+For a fixed collision history, condition on currents outside its
+matched tested-edge sets and on their totals $k_e$. Edge injectivity
+makes the split weights factor:
+\[
+ \frac{\beta_I^{m_e}}{m_e!}\frac{\beta_I^{n_f}}{n_f!}
+ =\frac{\beta_I^{k_e}}{k_e!}\binom{k_e}{m_e}.
+\]
+Represent the binomial coefficient by $k_e$ distinguishable tokens
+colored with the two currents. Toggle the color of token one on each
+edge of $P$. All totals, hence the entire history, are unchanged.
+Equation~\eqref{sr:eq:collision-path} changes the free-current source
+from $\varnothing$ to $\{b,c\}$ and leaves the torus source empty.
+This is a weight-preserving involution on token colorings. Untested
+aliases of a torus edge can change totals, but none was inspected by
+this history. They impose no further condition.
+
+Histories ending at a fixed ordered pair $b,c$ are disjoint for every
+choice of sources. Summing the involution over them, then dropping
+the event in the new source sum, bounds their probability by
+\[
+ \frac{\mathcal Z_{F_L}^{b,c}\mathcal Z_T^\varnothing}
+ {\mathcal Z_{F_L}^\varnothing\mathcal Z_T^\varnothing}
+ =g_{F_L}(b,c).
+\]
+The full product normalizer cancels. Equation~\eqref{sr:eq:all-direction}
+then gives, for $L\ge5$,
+\begin{equation}
+ \mathbb P_T^\varnothing(W)\le L^4(2L^4+1)^8e^{-m_IL}.
+ \label{sr:eq:current-winding}
+\end{equation}
+Using Eq.~\eqref{sr:eq:current-enlargement} gives
+\begin{equation}
+ R_L\le16L^4(2L^4+1)^8e^{-m_IL}.
+ \label{sr:eq:reverse-rate}
+\end{equation}
+The count includes every ordered pair of collision endpoints, every winding
+vector and every root. It avoids a sum over exponentially many paths.
+Together with Eqs.~\eqref{sr:eq:box-rate}--\eqref{sr:eq:forward-rate},
+this identifies $\tau_{\rm hom}=m_I$. Since $K<K_c$, subcritical Ising
+exponential decay makes $m_I$ positive~\cite[Theorem~2.1(3)]{DT16}.
+For $x\le1/8$, Eq.~\eqref{le:eq:all-homologies} also gives
+$2\tau_{\rm hom}\ge\eta_\sharp(x)>0$.
+
+The axial infimum formula for $m_I(K)$ and the bound
+\eqref{sr:eq:all-direction} apply to the free Ising state at $K=K_c$
+as well. If $m_I(K_c)>0$, the Duminil-Copin--Tassion finite-set
+quantity $\varphi_{K_c}(S)$ for a box $S=[-n,n]^4$ is bounded by a
+constant times $(n+1)^3 e^{-m_I(K_c)n}$. Indeed, each inside boundary
+endpoint is at distance $n$ from the origin in the supremum norm,
+and free finite-volume correlations are bounded by their infinite-volume
+limits. The finite-set criterion~\cite[Sec.~2.1]{DT16} gives
+$\varphi_{K_c}(S)\ge1$ for every such $S$, a contradiction.
+The infimum of the continuous finite-box functions
+$[-\ln t_{n,m}(K)]/n$ is upper semicontinuous at $K_c$. Thus
+$m_I(K)\to0$ as $K\uparrow K_c$, which gives
+$\tau_{\rm hom}(w)\to0$ as $w\downarrow w_c$.
+
+\paragraph{Winding ratios at criticality.}
+For $w=w_c$ and every $h\in\mathbb F_2^4$, let $|h|_1$ be the
+number of nonzero coordinates. The critical even-subgraph partition sums
+satisfy
+\[
+ c_h L^{-6|h|_1}\le\frac{Z_h(L;w_c)}{Z_0(L;w_c)}\le 1
+\]
+with $c_h>0$ independent of $L$ for $L\ge5$.
+
+To prove this, take $r=\lfloor(L-1)/2\rfloor$ and the free Ising
+box $S=[-r,r]^4$ at $K_c$. The finite-set bound
+$\varphi_{K_c}(S)\ge1$ is a sum over the $8(2r+1)^3$ bonds exiting $S$.
+Each term is $\tanh K_c$ times the free correlation from the center to
+the inner endpoint of the bond. Thus some boundary site $v$ has
+free FK connection probability from $0$ at least $c r^{-3}$.
+After a lattice symmetry, write $v=(r,v_\perp)$. Reflecting the
+transverse coordinates and translating the box to $v$ gives a second
+connection, from $v$ to $2r e_1$, with the same free probability.
+Both boxes separately embed in the torus. By FK monotonicity and
+positive association, the two connections and the last $L-2r$
+axis bonds occur together with probability at least $c' L^{-6}$.
+The number of last bonds is one for odd $L$ and two for even $L$,
+so finite energy gives a uniform factor. The lifted connections
+and axis bonds concatenate to an open walk with displacement $Le_1$.
+Its projected mod-two edge set is an even subgraph with homology $e_1$.
+
+The same construction works in each coordinate direction. For the
+coordinates in the support of $h$, jointly require the associated
+increasing FK events. Positive association gives probability at least
+$c_h' L^{-6|h|_1}$, and on this event $h$ belongs to the homology image
+of the open cycle space. Equation~\eqref{sr:eq:rank-normalizer} applies
+with $h$ in place of $e_1$. The rank weight lies in $[1/16,1]$, which
+gives the lower bound. Its indicator gives the upper bound.
+
+\paragraph{Moving cold-side penalties.}
+Fix a finite $\eta>0$. Uniformly in $w_c<w\le w_c+\eta$ and $L\ge5$,
+with $K=\operatorname{artanh}(e^{-w})$ and $m_I=1/\xi(K)$, the axial
+ratio in each coordinate satisfies
+\begin{equation}
+ c_\eta L^{-6}e^{-m_I L}\ \le\ R_L\
+ \le\ \min\{1,16L^4(2L^4+1)^8e^{-m_I L}\}.
+ \label{op:axial}
+\end{equation}
+For the lower bound use $r=\lfloor(L-1)/2\rfloor$ and the same two
+reflected free boxes as in the critical construction above. The
+finite-box cut estimate in Appendix~\ref{crit:app},
+Sec.~\ref{crit:sub:chamber-tags}, gives a common port with connection
+probability at least $c(r+1)^{-3}e^{-m_I(r+1)}$ in each box.
+By positive association, the joint connection probability is at least
+the product of the two bounds. The remaining $L-2r$ bonds
+cost at most two factors of the minimum conditional open probability,
+which is bounded below by $e^{-(w_c+\eta)}$. The resulting open walk
+has axial displacement $L$. Equation~\eqref{sr:eq:rank-normalizer}
+loses at most a factor of $16$. Since $2(r+1)\le L+1$ and $m_I$ is
+bounded on this interval, the lower bound follows. The upper bounds
+are Eqs.~\eqref{sr:eq:rank-normalizer} and~\eqref{sr:eq:reverse-rate}.
+In particular $-\log R_L/(m_I L)\to1$ along every such sequence
+with $m_I L/\log L\to\infty$.
+
+\subsection{Axial dominance of all fifteen homology ratios}
+
+We need a finite comparison covering odd as well as even sizes:
+\begin{equation}
+ Z_h(L)\le Z_{e_1}(L)\quad(h\ne0).
+ \label{sr:eq:axial}
+\end{equation}
+Fix a coordinate $i$. Slice a chain into longitudinal edge patterns
+$\alpha_r$ on the transverse three-torus and transverse chains $t_r$.
+Evenness is $\partial t_r=\alpha_{r-1}+\alpha_r$. All $|\alpha_r|$
+have parity $p=h_i$; transverse homology is $\sum_r q(t_r)$, where
+$q$ evaluates the other three fixed seam cochains. Every edge weight
+is counted once in $\prod_r x^{|\alpha_r|+|t_r|}$.
+
+On the real space with basis $|\alpha\rangle$, let $X_u$ toggle its
+bit at $u$, and put, for $\chi\in\Ftwo^3$,
+\[
+ \begin{gathered}
+ C_\chi=\prod_{e=uv}\bigl[I+x(-1)^{\chi\cdot q(e)}X_uX_v\bigr],\\
+ D_{\alpha\alpha}=x^{|\alpha|/2},\qquad T_\chi=DC_\chi D.
+ \end{gathered}
+\]
+The commuting symmetric factors of $C_\chi$ have eigenvalues
+$1\pm x>0$, so $C_\chi$ and the congruence $T_\chi$ are positive
+definite. They preserve each parity subspace. Expanding a cyclic
+trace gives exactly
+\[
+ F_{i,p}(\chi):=\operatorname{Tr}(T_{\chi,p}^L)
+ =\sum_{k\in\Ftwo^3}(-1)^{\chi\cdot k}
+                 Z_{pe_i+\iota_i k}(L)>0.
+\]
+There is no omitted closing layer or multiplicity. Positive
+definiteness proves the sign for every integer power, including odd
+$L$. Fourier inversion yields
+\[
+ Z_{pe_i}-Z_{pe_i+\iota_i k}
+ =\tfrac14\sum_{\chi:\chi\cdot k=1}F_{i,p}(\chi)\ge0.
+\]
+For $h\ne0$ select $i$ with $h_i=1$, and use static homogeneous
+coordinate symmetry to obtain Eq.~\eqref{sr:eq:axial}. In particular
+\begin{equation}
+ \sum_{h\ne0}(Z_h/Z_0)^2\le15R_L^2.
+ \label{sr:eq:fifteen}
+\end{equation}
+No coordinate covariance of the physical correction is asserted.
+
+\subsection{Explicit charged-ratio estimates in the deep-cold regime}
+
+Throughout this subsection assume $x\le1/8$. The estimates retain the
+finite deep-cold lower certificate for $R_L$ and the low-temperature
+expansion of $\tau_{\rm hom}$.
+
+For $L\ge5$, every spanning subgraph $J$ and absent edge $e=uv$ of $G_L$ satisfy
+\begin{equation}
+ \begin{split}
+ Z_{\rm ev}(J+e)/Z_{\rm ev}(J)&\le\rho_L(x),\\
+ \rho_L(x)&=1+a_x^4\left[\frac{3}{512}+
+                   \frac{6035}{608}(3/4)^L\right].
+ \end{split}
+ \label{sr:eq:edge-insertion}
+\end{equation}
+Here is a uniform derivation. Delete a selected simple $u$--$v$ path
+from an odd-source chain. Its remainder is even, so
+$Z_{uv}(J)/Z_{\rm ev}(J)$ is at most the sum of $x^{|P|}$ over
+such paths. They are nonbacktracking torus walks excluding the absent
+length-one edge. For the full nonbacktracking kernel $N_x^L$ this
+bounds the insertion ratio by $1+x[N_x^L(u,v)-x]$.
+For $L\ge5$ there are no two-step walks between adjacent vertices.
+The series $x[N_x^L(u,v)-x]$ has nonnegative coefficients starting
+at degree four. Bound it at $x_0=1/8$ and multiply by $a_x^4$.
+The recurrence
+\[
+ \begin{gathered}
+ N_0=I,\quad N_1=A,\quad N_2=A^2-8I,\\
+ N_n=AN_{n-1}-7N_{n-2}
+ \end{gathered}
+\]
+gives the convergent series
+$N_t=(1-t^2)(I-tA+7t^2I)^{-1}$. At $t=x_0$, unsigned torus
+symmetry gives
+\[
+ N_{x_0}^L(u,v)-x_0=(71/64)[N_{x_0}^L(u,u)-1].
+\]
+For the infinite lattice its diagonal is
+$(63/71)\sum_{n\ge0}(64/71)^np_n$, where $p_n$ is the simple
+random-walk return probability. A direct count suffices to bound the
+whole series. The planar return probability is
+$a_k=\binom{2k}{k}^2/16^k$. Its consecutive ratio proves
+$a_k\le(3k+1)^{-1}\le3/[4(2k+1)]+\mathbf1_{\{k=0\}}/4$.
+Splitting the four directions into two planes therefore gives
+\[
+ \begin{gathered}
+ p_{2n}\le\frac9{16(n+1)(2n+1)}+
+              \frac3{8(2n+1)4^n}\quad(n\ge1),\\
+ p_{2n+1}=0.
+ \end{gathered}
+\]
+In this calculation the cross term uses the elementary identity
+\[
+ \sum_{k=0}^n\frac{\binom{2n}{2k}4^{-n}}
+ {(2k+1)(2n-2k+1)}=\frac1{(n+1)(2n+1)}.
+\]
+For $r=(64/71)^2<5/6$, the first five terms and the geometric tail
+starting at six bound
+\[
+ \begin{aligned}
+ \sum_{n\ge1}\frac{r^n}{(n+1)(2n+1)}
+ &<\frac5{27}+\frac1{48}+\frac7{648}\\
+ &\quad+\frac1{160}+\frac1{45}\\
+ &=\frac{3179}{12960}<\frac14.
+ \end{aligned}
+\]
+Also $\sum_{n\ge1}(r/4)^n/(2n+1)\le5/57$. Hence
+\[
+ \begin{gathered}
+ \sum_{n\ge0}(64/71)^np_n<1427/1216<74/63,\\
+ N_{x_0}^\infty(0,0)<74/71.
+ \end{gathered}
+\]
+Every extra torus return lifts to displacement at least $L$ in one
+signed direction. The nonbacktracking tilt generating function
+\[
+ \sum_{n\ge0}W_n(z)t^n
+ =\frac{1-t^2}{1-(6+2\cosh z)t+7t^2}
+\]
+at $z=\log(4/3)$ and $t=1/8$ has positive-length sum $170/19$.
+Thus
+$N_{x_0}^L(u,u)-N_{x_0}^\infty(0,0)\le8(170/19)(3/4)^L$.
+Substitution proves Eq.~\eqref{sr:eq:edge-insertion}, uniformly
+through every intermediate deleted graph and both size parities.
+Together with Eq.~\eqref{sr:eq:normalizer}, insertion one edge at a
+time gives, for every incident-edge cut $D$,
+\begin{equation}
+ \frac{Z_0(G_L\setminus D)}{Z_0(G_L)}
+ \ge\frac1{16}\rho_L(x)^{-|D|}.
+ \label{sr:eq:charged-cavity}
+\end{equation}
+The factor $1/16$ is used only once.
+
+We apply this estimate to the following family of finite cycles. In each longitudinal layer put a monotone transverse path
+in $\mathbb Z^3$ of length at most $K=L-1$, followed by one forward
+longitudinal edge. Demand exact zero total transverse displacement.
+For each transverse axis a monotone path uses only one of its two
+signs. Such paths project injectively in their layer, and different
+layers are disjoint; the result is a simple cycle of winding $e_1$.
+Its initial transverse position and its layer paths are recovered
+from the cycle's unique forward edges. Write
+$g_K(y)=\sum_p y^{|p|}$ for these paths from a fixed start.
+Negating paths preserves their weights. For even $L=2n$ the return
+probability of $L$ independent displacements is at least
+$(2nK+1)^{-3}$ by Cauchy--Schwarz. For odd $L$ first prescribe an
+empty path, with probability $g_K(y)^{-1}$, and apply the even bound.
+Consequently the total weighted cycle sum is at least
+\[
+ L^3y^L g_K(y)^{L-1}(LK+1)^{-3}.
+\]
+A cycle $C$ has at most $7|C|$ incident ambient edges. Insert it as
+a whole component into every zero-homology cavity background. An
+output charged chain has at most $L^3$ such component preimages,
+since each has at least $L$ vertices. With
+$y_L=x\rho_L(x)^{-7}$, Eq.~\eqref{sr:eq:charged-cavity} therefore proves
+\begin{equation}
+ \begin{split}
+ R_L&\ge\frac{y_L^Lg_{L-1}(y_L)^{L-1}}{16L^6}\\
+ &\ge\frac3{80}L^{-6}
+       \left[\frac{a_x}{9}\left(1+\frac{2a_x}{3}\right)\right]^L
+       \quad(L\ge68).
+ \end{split}
+ \label{sr:eq:finite-R-lower}
+\end{equation}
+For the last inequality, $\rho_L(x)\le\rho_L(x_0)<65/64$ and
+$(65/64)^7<9/8$. Thus $y_L\ge a_x/9$ and
+$g_{L-1}(y_L)\ge1+6y_L\ge1+2a_x/3$. Use
+$1+2a_x/3\le5/3$ to bound the prefactor after taking the $L$th power. The bound includes the weights of all inserted backgrounds and the
+$L^3$ inverse multiplicity factor. The physical law remains the
+zero-homology law.
+
+For a sharper static upper certificate, retain only paths of length at
+most $K$ in Eq.~\eqref{sr:eq:finite-R-lower}, let $L$ tend to infinity,
+and then let $K$ tend to infinity. The effective activity tends to $y_*=x\rho_*(x)^{-7}$, with
+$\rho_*(x)=1+3a_x^4/512$. Inclusion--exclusion over the transverse axes
+used by a word gives
+\[
+ g(y)=\lim_{K\to\infty}g_K(y)
+     =\frac{8}{1-3y}-\frac{12}{1-2y}+\frac{6}{1-y}-1 .
+\]
+Indeed a word using $j$ distinct axes has $2^j$ choices of signs.
+It follows that
+\begin{equation}
+ 2\tau_{\rm hom}\le -2\ln[y_*g(y_*)]<2w .
+ \label{sr:eq:monotone-upper}
+\end{equation}
+By convexity, $\rho_*(x)^7-1\le a_x^4[(515/512)^7-1]<a_x/8$.
+Also $g(y_*)-1\ge6y_*\ge2a_x/3$, so $y_*g(y_*)>x$.
+At \(x=x_0=1/8\), the upper certificate is \(2.385431784\ldots\).
+Theorem~\ref{sr:thm:rate} gives the lower certificate
+\(\eta_\sharp(1/8)\). Substituting \(a_x=1\) in
+Eq.~\eqref{le:eq:rates} gives
+\[
+ 2\operatorname{arcosh}(13/9)-\tfrac12\ln(4093/4096)
+ =1.822326904\ldots .
+\]
+
+The same bounds give the first two low-temperature corrections to the
+lifetime exponent. For a lower bound on $\tau_{\rm hom}$, delete a
+simple path in the free two-point expansion and bound the resulting
+path sum by tilted nonbacktracking words. For
+\[
+ 0<z'<z_{\rm nb}(x):=\operatorname{arcosh}\!\left(
+                  \frac{x^{-1}+7x-6}{2}\right),
+\]
+the tilt series at $t=x$ converges. Its denominator
+$1-(6+2\cosh z')t+7t^2$ is positive at $t=x<1/\sqrt 7$,
+so $x$ lies below its first positive root.
+Each path from $0$ to $ne_1$ gains the tilt $e^{z'n}$.
+This gives $g(ne_1)\le C(x,z')e^{-z'n}$ for the infinite-volume
+two-point function and then $\tau_{\rm hom}\ge z_{\rm nb}(x)$.
+As $x\downarrow0$,
+$x e^{z_{\rm nb}(x)}=1-6x+6x^2+O(x^3)$,
+$y_*=x(1+O(x^4))$, and the transverse generating function is
+$g(y)=1+6y+30y^2+O(y^3)$.
+Expanding both bounds yields
+\[
+ 2\tau_{\rm hom}=2w-12e^{-w}-24e^{-2w}+O(e^{-3w}),
+ \qquad w\to\infty .
+\]
+For the high-temperature expansion of the auxiliary Ising correlation
+length on hypercubic lattices, see Ref.~\cite{Baker74}.
+
+\subsection{The full mod-two-invisible remainder}
+
+Let $N_L$ be integer nonliftability of an occupied component, let
+$A_{\ne0}=\bigcup_{h\ne0}A_h$, and put
+\[
+ E_L=N_L\cap A_{\ne0}^{\,c},\qquad B_L=\pi_{0,L}(E_L).
+\]
+For a connected occupied graph $C$, let $\Gamma(C)\le\mathbb Z^4$
+be the group of integer winding vectors of its closed walks. On
+$E_L$, $\Gamma(C)\subseteq2\mathbb Z^4$ for every component:
+the mod-two incidence of any such walk is an occupied even subchain.
+Call a component essential when $\Gamma(C)\ne0$. The double-cover
+comparison below treats every such even-winding component together.
+
+\subsubsection{A deep-cold high-divisibility certificate}
+
+In this paragraph assume $x\le1/8$.
+Let $H_L$ be the event that an essential occupied component has
+$\Gamma(C)\subseteq4\mathbb Z^4$. An essential high-divisibility component contains a simple cycle
+with one signed displacement at least $4L$ and length at least $4L$.
+This follows by splitting a nonzero-winding walk into simple cycles.
+The selected cycle is mod-two null, so its deletion is legal under
+$\pi_{0,L}$ and costs at most $x^{|C|}$ by
+Eq.~\eqref{le:eq:null-deletion}. At the physical cutoff $m=4L$,
+the retained word tail following Eq.~\eqref{le:eq:retained-tail}
+has factor $a_x^{4L}$ and $\lfloor(m-1)/4\rfloor=L-1$. Thus
+\[
+ \pi_{0,L}(H_L)\le2^{16}L^4a_x^{4L}e^{-4zL}q^{L-1}.
+\]
+The count is used for simple cycles, not arbitrary Euler words.
+Since $e^z>12/5$, Eq.~\eqref{sr:eq:finite-R-lower} implies
+\[
+ \begin{gathered}
+ \frac{\pi_{0,L}(H_L)}{R_L^2}
+ \le C L^{16}\left[81(5/12)^4q
+          \left(\frac{a_x}{1+2a_x/3}\right)^2\right]^L,\\
+ C=2^{16}(80/3)^2/q<2^{26}.
+ \end{gathered}
+\]
+The base is increasing in $a_x$ because
+$(a_x/(1+2a_x/3))'=(1+2a_x/3)^{-2}$.
+Its maximum is $(225/256)q<8/9$ at $a_x=1$.
+For $L\ge4096$, monotonicity of $\log L/L$ and
+$[26\log2+16\log L]/L<7/144$ show that
+\begin{equation}
+ \pi_{0,L}(H_L)\le e^{-L/16}R_L^2.
+ \label{sr:eq:high-divisibility}
+\end{equation}
+The double cover below supplies the estimate on the full cold phase.
+
+\subsubsection{The double cover of even-winding components}
+
+If $\Gamma(C)\subseteq2\mathbb Z^4$, root-path lifting to $G_{2L}$
+is single-valued. A chosen root lift defines an isomorphic copy
+$\widetilde C$; its sixteen deck translates are mutually
+vertex-disjoint and exhaust the preimage. Every closed walk in $C$
+lifts to a closed walk in its copy and its winding vector there is
+divided by two. Thus each copy of an essential component has
+nonzero integer winding. This holds also when all the cover winding
+vectors have even coordinates.
+
+Use the ambient \emph{vertex} distance between different deck copies and put
+\begin{equation}
+ \begin{split}
+ \delta_V(C)&=\min_{h\ne0}
+ d_{G_{2L}}(V(\widetilde C),V(\widetilde C+Lh)),\\
+ r_L&=\lceil[\log(64L)]^2\rceil,\qquad
+ \kappa_L=C_w L^4 e^{-c_w\lfloor r_L/4\rfloor}.
+ \end{split}
+ \label{sr:eq:radii}
+\end{equation}
+For sufficiently large integers, $8\le r_L<L/4$ and $\kappa_L\to0$.
+The constants in $\kappa_L$ are chosen below at the fixed $w$.
+Let $\mathrm{Near}_L$ and $\mathrm{Far}_L$ be the subsets of $E_L$
+possessing an essential component with $\delta_V(C)\le r_L$
+and $\delta_V(C)>r_L$, respectively. These events may overlap;
+only their union upper bound is used.
+
+If $\delta_V(C)\le r_L$, complete an ambient shortest path between
+two copies by an occupied path within a copy to a deck translate of
+its start. Its projection is a closed walk with nonzero mod-two
+winding. Its mod-two incidence is an even charged subchain contained
+in $S$ plus at most $r_L$ bridge edges. For every ordinary independent
+partner $T\sim\pi_{0,L}$, mark only the distinct bridge edges absent
+from $S\cup T$. At mark density $x^2$, their simultaneous presence
+has probability at least $x^{2r_L}$. All other mark absence factors sum to one.
+The exact marked-UNION identity \eqref{le:eq:switching} and
+Eq.~\eqref{sr:eq:fifteen} therefore give
+\begin{equation}
+ \pi_{0,L}(\mathrm{Near}_L)\le15\,x^{-2r_L}R_L^2.
+ \label{sr:eq:near}
+\end{equation}
+This uses an ordinary partner marginal, without a near-mass premise
+or a conditioned-background vacancy claim.
+
+\subsubsection{The far-component cavity, uniformly in its size}
+
+For an essential component with $\delta_V(C)>r=r_L\ge8$,
+$r<L/4$, set $R=\lfloor r/4\rfloor$. Let $D(C)$ include \emph{all} ambient edges incident
+to its vertices, including unoccupied chords. Projection bijects
+$D(\widetilde C)$ with $D(C)$: a chord lifting to a different copy
+would place the copies at distance one. In particular their common
+cardinality is at most $4L^4$.
+
+Delete the edges of $D(C)$ one at a time and pair their unique lifts.
+For every deletion prefix, the radius-$R$ neighborhoods around the
+paired endpoints are isomorphic with identical deletion patterns.
+A mismatch would involve an edge incident to another deck copy,
+putting it within $R+3<r$ of $\widetilde C$; period-$L$ identifications
+are also excluded since $R<L/16$. In particular this matching in
+ambient graph distance contains a common coordinate box of radius
+$\lfloor R/8\rfloor$ together with its incident edges. By
+Eq.~\eqref{fc:eq:bond-locality}, the zero-field bond correlations
+after each paired deletion satisfy
+\begin{equation}
+ |\langle\sigma_u\sigma_v\rangle_A-
+   \langle\sigma_u\sigma_v\rangle_B|
+ \le C_w e^{-c_wR},
+ \label{sr:eq:locality}
+\end{equation}
+where $c_w>0$ absorbs the constant change in radius.
+
+The exact edge identity
+$Z_{\rm ev}(J+uv)=Z_{\rm ev}(J)[1+x\langle\sigma_u\sigma_v\rangle_J]$
+then telescopes both cavities. Since
+$|[\log(1+xt)]'|\le x$ for $0\le t\le1$,
+\begin{equation}
+ \left|\log
+ \frac{Z_{\rm ev}(G_L\setminus V(C))/Z_{\rm ev}(G_L)}
+ {Z_{\rm ev}(G_{2L}\setminus V(\widetilde C))/Z_{\rm ev}(G_{2L})}
+ \right|\le\kappa_L.
+ \label{sr:eq:cavity}
+\end{equation}
+Deleting vertices means deleting every incident edge; isolated
+vertices contribute one to these even-chain sums. The bound pays
+all cut edges, is uniform in $|V(C)|\le L^4$, and contains no
+uncomputed hole-normalizer or volume term.
+
+A fixed whole component has exact probability
+\[
+ \pi_{0,L}(C\text{ whole})
+ =x^{|C|}\frac{Z_0(G_L\setminus V(C))}{Z_0(G_L)}.
+\]
+Use Eq.~\eqref{sr:eq:normalizer} once in the denominator and
+Eq.~\eqref{sr:eq:cavity} to obtain
+\begin{equation}
+ \pi_{0,L}(C\text{ whole})
+ \le16e^{\kappa_L}\pi_{{\rm ev},2L}
+                    (\widetilde C\text{ whole}).
+ \label{sr:eq:component-comparison}
+\end{equation}
+The cover law here is unconditioned even. A lifted whole component
+may have nonzero total class.
+For a fixed base vertex, choose its fixed cover lift. Distinct possible
+whole base components lift to distinct whole components at that
+vertex, and those events are disjoint. Each lifted component is
+integer nonliftable. Sum Eq.~\eqref{sr:eq:component-comparison} over
+these components, then over at most $L^4$ roots, to get
+\begin{equation}
+ \pi_{0,L}(\mathrm{Far}_L)
+ \le16L^4e^{\kappa_L}\pi_{{\rm ev},2L}(N_{2L}).
+ \label{sr:eq:far}
+\end{equation}
+Projection recovers the base support. The parity of a sourceless
+current has law $\pi_{{\rm ev},2L}$, and a winding in the parity
+support remains a winding in the positive support. Applying
+Eq.~\eqref{sr:eq:current-winding} at size $2L$ thus gives
+\[
+ \pi_{{\rm ev},2L}(N_{2L})
+ \le(2L)^4\bigl(2(2L)^4+1\bigr)^8e^{-2m_IL}.
+\]
+
+\subsection{From the residual to the unchanged physical source}
+
+Every configuration in $E_L$ has an essential component. Combining
+Eqs.~\eqref{sr:eq:near} and \eqref{sr:eq:far} gives
+\begin{equation}
+ B_L\le15x^{-2r_L}R_L^2
+                +16L^4e^{\kappa_L}\pi_{{\rm ev},2L}(N_{2L}).
+ \label{sr:eq:residual}
+\end{equation}
+Equations~\eqref{le:eq:switching} and \eqref{sr:eq:fifteen} bound
+$\pi_{0,L}(A_{\ne0})$ by $15R_L^2$. Since
+$N_L\subseteq E_L\cup A_{\ne0}$, define
+\begin{equation}
+ \begin{split}
+ \mathcal N_L=\min\bigl\{1,\;&
+ 15(1+x^{-2r_L})R_L^2\\
+ &+16L^4e^{\kappa_L}\pi_{{\rm ev},2L}(N_{2L})\bigr\}.
+ \end{split}
+ \label{sr:eq:Nstar}
+\end{equation}
+Then $\pi_{0,L}(N_L)\le\mathcal N_L$. Since
+$x^{-2r_L}=e^{O_w((\log L)^2)}$ and $\kappa_L=o(1)$,
+Theorem~\ref{sr:thm:rate} and the $2L$ current bound give
+\begin{equation}
+ \mathcal N_L\le e^{-2\tau_{\rm hom}L+o(L)}.
+ \label{sr:eq:Nstar-rate}
+\end{equation}
+The filling gauge and its local face compatibility are given by
+Eqs.~\eqref{le:eq:Kfield} and \eqref{le:eq:Kincrement}. The mismatch
+geometry of Appendix~\ref{le:app} restricts $b(s)\ne0$ to an occupied
+component with at least $L$ edges in one of the two sectors. Such a
+component has at least $L/4$ vertices, by degree at most eight. A
+coordinate ball of radius $h$ contains at most $(2h+1)^4$ vertices,
+so the component has diameter at least $cL^{1/4}$ for an absolute
+$c>0$ and sufficiently large $L$. Equation~\eqref{fc:eq:component-tail}
+then gives
+\begin{equation}
+ \pi_w(b\ne0)\le\bar p_L:=\min\{1,C_wL^8e^{-c_w L^{1/4}}\}\longrightarrow0,
+ \label{sr:eq:full-mismatch}
+\end{equation}
+where the prefactor includes the two sectors. Using $\mathcal N_L$,
+labelwise detailed balance and the $6L^4$ labels in each CSS sector
+bound the activity by
+\[
+ J_K\le24\gamma L^4\mathcal N_L.
+\]
+For the original stationary-syndrome trajectory,
+$\ell_t=Z_t+b(s_0)+b(s_t)$. A union bound and the expected count
+$tJ_K$ of nonzero gauge increments give
+$\Pr(\ell_t\ne0)\le2\bar p_L+tJ_K$.
+The original decoded Pauli channel has unhalved arbitrary-reference
+diamond error exactly twice this probability. Equivalently, summing
+all $4095$ characters gives
+$1-F_L(t)=(4096/4095)\Pr(\ell_t\ne0)$. Thus, for every $t\ge0$,
+\begin{equation}
+ \epsilon_D(t)\le
+ \min\{2,\;4\bar p_L+48\gamma L^4t\mathcal N_L\}.
+ \label{sr:eq:finite-protection}
+\end{equation}
+The sharper static estimate thus bounds the error of the original decoder.
+The auxiliary gauge enters only in the estimate of the logical increments.
+
+Fix $0<\delta<2\tau_{\rm hom}$. Equations
+\eqref{sr:eq:Nstar-rate}--\eqref{sr:eq:finite-protection} tend uniformly
+to zero over
+$0\le t\le\gamma^{-1}e^{(2\tau_{\rm hom}-\delta)L}$.
+Every fixed allowed tolerance is therefore respected on this entire
+prefix for all sufficiently large integers. Taking the liminf and
+then $\delta\downarrow0$ proves
+Theorem~\ref{sr:thm:protection} for $\DD$.
+The same-tolerance inequality
+$\Tmem{\mathrm{opt}}\ge\Tmem{\DD}$ proves it separately for optimal
+final recovery. Neither a change of tolerance nor equality of the
+readout exponents is used. The actual shifted-dual realization gives
+the same static bound in the other sector without assuming equality
+of decoder ranks or logical-source spectra.
+
+This completes the protection side for the prescribed thermal frame
+and native heat bath. Appendix~\ref{relay:app} supplies the matching
+failure bound for each fixed allowed tolerance and both readouts.

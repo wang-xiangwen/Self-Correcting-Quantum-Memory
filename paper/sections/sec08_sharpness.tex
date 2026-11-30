@@ -1,0 +1,229 @@
+\section{Polynomial loss on the hot side}
+\label{sharp:sec:loss}
+
+Fix a penalty on the strict hot side, \(0<w<w_c\). We first bound the
+time for the original single-face bath to erase information stored in
+the prescribed thermal frame, allowing every final recovery. For
+heat-bath rates, Sec.~\ref{ae:sec:main} bounds relaxation on the whole
+logical fiber and obtains an upper bound on storage time for every
+encoding.
+
+For homogeneous $w$ define the realized heat-bath comparison scale
+\begin{equation}
+ a_*(w)=\inf_{L\ge5}\min_{a,\,\omega\ {\rm realized}}
+                 r_a(\omega)(1+e^{-\omega})>0.
+ \label{quant:eq:attempt-floor}
+\end{equation}
+The size-independent rate floor of Eq.~\eqref{eq:rate-floor}
+implies $a_*\ge g$.  For homogeneous heat-bath rates of attempt
+rate $\gamma$, one has $a_*=\gamma$.  This compares rates for each physical coupling in the original clock,
+with no rescaling by the volume.
+
+\begin{theorem}[Polynomial thermal-frame lifetime]
+\label{sharp:thm:subexponential}
+Fix homogeneous $0<w<\wc$ on the periodic face code.
+Use the specified $\ED$, the complete frequency-aggregated
+single-face $X/Z$ KMS bath, the allowed stabilizer-valued coherent
+part, and the original size-independent rate cap and floor.
+For every fixed $0<\varepsilon<\crep$, there are finite
+$C_1(w,\varepsilon),C_{\rm pol}(w)$ and $L_0(w,\varepsilon)$ such that
+every integer $L\ge L_0$ obeys
+\begin{align}
+ \frac{\varepsilon}{24\gamma_0L^4}
+ &\le \Tmem{\mathrm{opt}}(L;\varepsilon),
+ \label{sharp:eq:lower}\\
+ \Tmem{\mathrm{opt}}(L;\varepsilon)
+ &\le \frac{C_1(w,\varepsilon)}{a_*(w)}
+       L^{C_{\rm pol}(w)}.
+ \label{sharp:eq:upper}
+\end{align}
+Consequently, with the original fixed positive rate scale $g$,
+\begin{equation}
+ \lim_{L\to\infty}
+ \frac{\ln[g\Tmem{\mathrm{opt}}(L;\varepsilon)]}{L}=0.
+ \label{sharp:eq:literal-limit}
+\end{equation}
+The upper bound allows all final CPTP decoders, including
+time-dependent choices, and arbitrary references in the unhalved
+diamond norm.
+\end{theorem}
+
+Here $w$ is fixed before any spatial scale is chosen.  In
+particular, the slab thickness, $C_1,C_{\rm pol}$ and $L_0$ need not be
+uniform as $w\uparrow\wc$.  The theorem includes all sufficiently
+large integers, with no parity, divisibility or final-size
+subsequence restriction.
+Equation~\eqref{sharp:eq:explicit-final-constants} gives
+$C_{\rm pol}(w)=96wk(w)^2/c(w)$. This formula does not yield a numerical
+exponent from $w$ alone. The thickness $k=2s+3$ of
+Eq.~\eqref{sharp:eq:fixed-microscopic} is fixed through a suitable
+scale $s$ whose existence Ref.~\cite{Severo24} provides without a
+construction.
+
+\begin{corollary}[Uniform bounded-coefficient loss]
+\label{sharp:cor:inhomogeneous}
+Fix $0<\bar w<\wc$ and any family of coefficient profiles with
+$0\le w_i\le\bar w$, allowing zero penalties and arbitrary
+spatial variation in both sectors. Use the original checks,
+fixed correction section, profile-matched thermal-frame input
+and complete single-face bath with the allowed stabilizer-valued
+coherent part. Assume a uniform cap $\gamma_0$
+and Eq.~\eqref{sharp:eq:profile-floor}. For each fixed
+$0<\varepsilon<\crep$, the constants
+$C_1(\bar w,\varepsilon)$, $C_{\rm pol}(\bar w)$ and
+$L_0(\bar w,\varepsilon)$ can be chosen uniformly over the
+family so that, for every integer $L\ge L_0$,
+\begin{equation}
+ \frac{\varepsilon}{24\gamma_0L^4}
+ \le \Tmem{\mathrm{opt}}(L;\varepsilon)
+ \le \frac{C_1(\bar w,\varepsilon)}{a_0}
+       L^{C_{\rm pol}(\bar w)}.
+ \label{sharp:eq:inhomogeneous-time}
+\end{equation}
+The upper bound has the same decoder and reference quantifiers.
+In particular $\ln[g_0\Tmem{\mathrm{opt}}]/L\to0$ uniformly
+over the family, with $g_0=a_0/(1+e^{4\bar w})$.
+\end{corollary}
+
+\subsection{From the FK network to the actual initialized source}
+
+The dual parameter on the auxiliary graph is
+\begin{equation}
+ u=e^{-w},\qquad p_*=\frac{2u}{1+u}
+       =1-e^{-2\artanh u}.
+ \label{sharp:eq:dictionary}
+\end{equation}
+The FK--Ising critical dictionary gives
+$p_c(2,4)=1-e^{-2K_c(\mathbb Z^4)}$, so $w<\wc$ is exactly
+$p_*>p_c(2,4)$.  This uses no numerical critical estimate.
+For a fixed hot penalty the finite-slab network failure probability
+is bounded by Eq.~\eqref{sharp:eq:network-tail}.
+The auxiliary law transfers the bound to each physical background
+(Lemma~\ref{sharp:lem:affine}). On the network event, a two-layer
+scan adds local films at the cost in Eq.~\eqref{sharp:eq:film-costs}.
+The full quotient evolution preserves the pointwise bound on the
+centered initialized source \(h_t\) and preserves its zero logical
+average. Proposition~\ref{sharp:prop:source-decay} uses these facts
+to bound \(\|h_t\|_{2,\nu}\) with the network-failure term retained.
+
+\subsection{Time scale and the boundary of exponential storage}
+
+With a mesh scale proportional to \(\ln L\), the comparison costs
+grow at most polynomially in \(L\) and the averaged network failure
+is at most \(80L^{-2}\) for all sufficiently large \(L\).
+Appendix~\ref{sharp:app:bridge} combines this source estimate with the
+exact channel lift to obtain Eq.~\eqref{sharp:eq:upper}. The
+size-independent cap gives Eq.~\eqref{sharp:eq:lower} by bounding
+the chance of any jump. The two bounds yield
+Eq.~\eqref{sharp:eq:literal-limit}.
+
+Together with Corollary~\ref{cor:two-sided}, the result
+separates exponential storage for $w>\wc$ from at-most-polynomial
+optimal storage for $0<w<\wc$, under the shared
+homogeneous original-bath assumptions. See item~(3) of
+Theorem~\ref{core:thm:threshold} for the critical bound.
+For heat-bath rates, Theorem~\ref{ae:thm:arbitrary-encoding}
+applies to every CPTP encoding of an \(m\)-dimensional input for
+\(m\ge2\), including bare-code initialization.
+
+\subsection{Arbitrary encodings for heat-bath rates}
+\label{ae:sec:main}
+
+The preceding statements concern the prescribed thermal-frame input.
+For homogeneous heat-bath rates, the physical channel itself is close
+to a measure-and-prepare channel throughout the strict hot phase.
+
+\begin{theorem}[Encoder-independent loss for heat-bath rates]
+\label{ae:thm:arbitrary-encoding}
+Fix homogeneous $0<w<\wc$. Use the complete frequency-aggregated
+single-face $X/Z$ bath of Eq.~\eqref{eq:bath}, with any allowed
+stabilizer-valued coherent part and the rates of Eq.~\eqref{eq:heat-bath},
+with attempt rate $\gamma>0$ independent of $L$. There are finite
+$C(w)>0$, $p(w)$ and $L_*(w)$ such that, for $L\ge L_*(w)$ and
+$0<\delta<1$, the following holds at every
+$t\ge C(w)\gamma^{-1}L^{p(w)}[1+\ln(2/\delta)]$.
+There is an entanglement-breaking physical channel within $\delta$
+in diamond norm of $e^{t\Lind}$. For every $m\ge2$ and every CPTP
+encoding $\mathcal E$ and recovery $\mathcal D$ of an $m$-dimensional input,
+\begin{equation}
+ \normdiamond{\mathcal De^{t\Lind}\mathcal E-\mathrm{id}_m}
+ \ge 2(1-1/m)-\delta.
+ \label{ae:eq:main}
+\end{equation}
+\end{theorem}
+
+The encoding and recovery may depend on $L$, $w$ and $t$. Storage is
+passive: there is no intermediate correction or reset, and no external
+register or bath record carries the input. The diamond norm is unhalved
+and includes an untouched reference. Appendices~\ref{ae:app:kill}
+and~\ref{ae:app:quantum} prove the theorem with $p(w)=p_\Gamma(w)+4$,
+where $p_\Gamma=96wk^2/c$ is fixed by the admissible network triple
+$(k,c,r_0)$ of Appendix~\ref{ae:app:kill}. The comparison channel
+measures the initial syndrome and prepares a state determined by the
+subsequent syndrome evolution. The constants need not be uniform
+as $w\uparrow\wc$.
+As for $C_{\rm pol}$ in Theorem~\ref{sharp:thm:subexponential}, the
+thickness $k$ of this triple is fixed through a non-constructively
+chosen suitable scale, Eq.~\eqref{ae:eq:microscopic-order}, so $p(w)$
+is finite but this argument gives no numerical value for it.
+
+The main estimate bounds the syndrome form killed by the network
+potential, Eq.~\eqref{ae:eq:full-hot-kill}, for all real functions,
+including constants. It gives a polynomial Poincar\'e constant on the
+whole logical fiber of Proposition~\ref{prop:exact-lift}.
+
+\begin{corollary}[Logical-fiber constant for heat-bath rates]
+\label{ae:cor:fiber-gap}
+Fix homogeneous $0<w<\wc$, the heat-bath rates of
+Eq.~\eqref{eq:heat-bath} and any allowed stabilizer-valued coherent
+part. There are finite $A_K(w)>0$, $r_K(w)\ge0$ and $L_K(w)$ such
+that, for every integer $L\ge L_K(w)$, the Poincar\'e bound on $\Hperp$
+in Proposition~\ref{prop:exact-lift} holds with
+\begin{equation}
+ \lperp=\frac{\gamma}{2A_K(w)}L^{-r_K(w)}.
+ \label{ae:eq:lperp}
+\end{equation}
+Consequently, for $0<\varepsilon<\crep$,
+\begin{equation}
+ \Tmem{\mathrm{opt}}(L;\varepsilon)
+ \le\frac{2A_K}{\gamma}L^{r_K}
+    \ln\frac{\sqrt{4095}}{\crep-\varepsilon}.
+ \label{ae:eq:defect-free-time}
+\end{equation}
+\end{corollary}
+
+Here $A_K$ and $r_K=p_\Gamma$ are given in
+Eq.~\eqref{ae:eq:kill-constants}. Unlike
+Eq.~\eqref{sharp:eq:source-decay}, this bound has no defect term:
+it holds on all of $\Hperp$, not only along the initialized source.
+Corollary~\ref{ae:cor:fiber-gap} covers the entire strict hot side.
+It is still not a gap for the full syndrome chain or for the full
+quantum generator.
+The proofs are in Appendix~\ref{ae:app:quantum}.
+
+\subsection{Loss with a single hot sector}
+\begin{theorem}[Sectorwise equilibration and loss with KMS rates]
+\label{kms:thm:sector}
+Take fixed positive finite penalties \(w_X,w_Z\), constant within
+each check type. Use the complete single-face bath of
+Eq.~\eqref{eq:bath} with the stated stabilizer-valued coherent
+part and common size-independent rate bounds
+\(0<g\le r_a(\omega)\le\gamma_0\) at every realized frequency.
+For all sufficiently large \(L\) and \(0<\delta<1\), the
+following estimate holds in the original physical time.
+If either \(w_X\) or \(w_Z\) is strictly below \(w_c\),
+the channel is within \(\delta\) of an entanglement-breaking
+physical channel for \(t\ge Cg^{-1}L^a[1+\ln(1/\delta)]\).
+If either equals \(w_c\), a sufficient time is
+\(Cg^{-1}\exp[C\sqrt{L\log L}][1+\ln(1/\delta)]\).
+The constants may depend on the two penalties and
+\(\gamma_0/g\). The bounds are uniform over physical inputs
+and references. 
+The entanglement-breaking
+conclusion gives the lower bound \(2(1-1/m)-\delta\).
+\end{theorem}
+
+Complete equilibration of both strictly hot sectors is proved in the companion paper on thermalization, together with its three-dimensional counterpart.
+Appendix~\ref{kms:app} compares the corresponding reversible
+label forms and bounds the coherence contribution directly
+for the frequency-aggregated KMS bath.

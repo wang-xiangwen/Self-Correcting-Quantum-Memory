@@ -1,0 +1,113 @@
+\section{Sectorwise relaxation for KMS rates}
+\label{kms:app}
+
+Let \(w_X,w_Z\) denote the positive finite penalties, each constant
+within its check type. All realized rates share a positive lower bound \(g\) and an upper
+bound \(\gamma_0\), both independent of \(L\).
+
+\subsection{A sectorwise comparison on the physical Pauli quotient}
+
+The CSS structure splits \(\mathsf X\) of
+Proposition~\ref{prop:exact-lift} into two factors, one for each
+syndrome type. A physical label belongs to the factor whose checks
+it flips, and its drop and rate depend only on that factor. Each
+logical kernel \(\mathsf K_i\), \(i\in\{X,Z\}\), has rank six.
+Its commuting logical Paulis have one-dimensional simultaneous
+eigenspaces on the six logical qubits. Write \(\Pi_i\) for
+averaging over \(\mathsf K_i\). The invariant measure \(\nu\) is
+the product of the two factor measures and is uniform on each
+logical fiber. The projections \(\Pi_i\) commute with the label
+generator \(Q\). The exact lift follows from the block action
+in the proof of Proposition~\ref{prop:exact-lift}, including for
+point inputs in a single syndrome.
+
+At the same penalties use as reference the heat-bath rates with
+unit attempt rate. The reference law is also \(\nu\).
+Each reference transition has rate at most one, so for every
+function \(f\)
+\[
+ \mathcal E_Q(f,f)\ge g\,\mathcal E_{\rm ref}(f,f).
+\]
+The bounds on the homogeneous reference in
+Corollary~\ref{ae:cor:fiber-gap} and Theorem~\ref{crit:thm:pinched-gap}
+apply to the \(i\)th factor at \(w_i\): take the equal-penalty
+model at \(w_i\), restrict to functions of factor \(i\), and
+retain its nontrivial logical characters. Tensor with the other
+factor and use its nonnegative Dirichlet form. The resulting
+lower bound on \(\ker\Pi_i\) is \(c_i gL^{-a_i}\) if \(w_i<w_c\),
+and \(g\exp[-C\sqrt{L\log L}]\) if \(w_i=w_c\).
+
+
+
+For a point initial label \(x\), write
+\(f_t=(\delta_x e^{tQ})/\nu\). Reversibility gives
+\[
+ \|(I-\Pi_i)f_t\|_{1,\nu}
+ \le \nu(x)^{-1/2} e^{-t\lambda_i},
+\]
+where \(\lambda_i\) is the bound on \(\ker\Pi_i\). For two strictly
+hot sectors the estimate for \(\|f_t-1\|_{1,\nu}\) uses the full gap
+in the thermalization companion (\textup{P4, Theorem II.1}). The prefactor satisfies
+\(\log(1/\min_x\nu(x))=O_{w_X,w_Z}(L^4)\), by allowing all
+subsets of the \(8L^4\) checks in the partition sum.
+
+\subsection{Uniform coherence decay with a rate floor and cap}\label{kms:sub:coh}
+
+The block formula \eqref{ae:eq:block-action} continues to hold.
+On a fixed nonzero syndrome difference \(d\), the two sides of
+a jump agree in frequency precisely under the parity-count
+condition of Lemma~\ref{ae:lem:agree}(a): a label reads four
+checks of the same positive penalty. At agreement its
+synchronous jump rate lies in \([g,\gamma_0]\); at disagreement
+the block loses mass at the mean of the two rates, at least \(g\).
+The trace-norm majorant of Lemma~\ref{ae:lem:majorant} uses
+these rates in the pair chain and drops the scalar coherent phase.
+
+Use a rate-\(\gamma_0\) Poisson proposal clock at each label
+and take a window of length \(\tau=\gamma_0^{-1}\). If a label
+disagrees initially, suppress all proposals touching its check
+neighborhood over this window. The event has probability at least
+\(e^{-21}\) and incurs integrated killing at least \(g\tau\).
+If all labels agree, choose two sharing one check in \(d\),
+as in Proposition~\ref{ae:prop:survival}. In the union of their
+neighborhoods require exactly one proposal, at the first label
+in the first half of the window, with mark at most \(g/\gamma_0\).
+This event has probability at least
+\((g/(2\gamma_0))e^{-40}\). Its accepted jump makes the other
+label disagree for at least half a window. Thus the survival
+bound in either case is at most \(1-q\), with
+\[
+ q=\frac{g}{2\gamma_0}e^{-40}
+                 \bigl(1-e^{-g/(2\gamma_0)}\bigr)>0 .
+\]
+Summing the sector majorants using Lemma~\ref{ae:lem:sector}
+gives \(\|e^{t\Lind}(\mathrm{id}-\mathcal P)\|_\diamond
+\le (2^{6L^4-6}-1)(1-q)^{\lfloor t/\tau\rfloor}\).
+
+\subsection{From a sector gap to loss for arbitrary encodings}\label{kms:sub:test}
+
+Consider the exact label lift starting from a fixed initial
+syndrome with zero logical label. Replacing its endpoint label
+law by its average over \(\mathsf K_i\) changes the branch
+channel by at most the \(\ell^1\) difference of the laws.
+A uniform logical average in \(\mathsf K_i\) acts in each
+branch as rank-one dephasing on the logical input. Indeed
+translating the endpoint label by a logical Pauli composes its
+block isometry with that input Pauli, up to an irrelevant phase.
+The averaged branch is therefore entanglement-breaking. On
+general inputs first pinch into the initial syndrome blocks and
+apply these branch channels. The resulting physical channel
+is entanglement-breaking. The completely positive initial
+instrument is trace preserving when its outcomes are combined,
+so the diamond error on the pinched part is bounded by the
+maximum branch error. The off-diagonal error is bounded by the
+coherence estimate above.
+
+
+In both cases choose each error at most \(\delta/2\) and
+absorb the polynomial source prefactors and \(g/\gamma_0\)
+dependence into the times of Theorem~\ref{kms:thm:sector}.
+For an \(m\)-dimensional input, an entanglement-breaking channel
+has maximally entangled overlap at most \(1/m\). Testing that
+projector and using contractivity gives the recovered error bound
+\(2(1-1/m)-\delta\) in Theorem~\ref{kms:thm:sector}.

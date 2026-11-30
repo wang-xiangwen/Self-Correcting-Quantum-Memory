@@ -1,0 +1,322 @@
+\section{Syndrome geometry and the thermal-frame interface}
+\label{app:geometry-frame}
+
+All chains are over $\Ftwo$, so addition is symmetric difference.
+Pauli phases disappear in conjugation channels.  Throughout this
+appendix the code, listed checks and fixed correction are those of
+Sec.~\ref{sec:setup}.
+
+\subsection{Valid syndromes and the fixed local branch}
+
+In one sector an error is a face chain and its syndrome belongs to
+$\im\partial_2$.  This image consists exactly of even edge chains
+with zero total winding in $\Ftwo^4$.  On a coordinate circle, write
+$v_j,e_j$ for the vertices and positively directed edges.  Let $P_c$
+send every vertex to $v_0$, send $e_j$ to zero for $j<L-1$, and send
+$e_{L-1}$ to the full circle.  Set
+$h(v_j)=\sum_{a=0}^{j-1}e_a$ and $h(e_j)=0$.  Then
+$\partial h+h\partial=I+P_c$, including the closing edge.  On the
+fourfold tensor product, the homotopy
+\begin{equation}
+ \begin{split}
+ \mathsf H={}&h\otimes I\otimes I\otimes I
+ +P_c\otimes h\otimes I\otimes I\\
+ &+P_c\otimes P_c\otimes h\otimes I
+ +P_c\otimes P_c\otimes P_c\otimes h
+ \end{split}
+ \label{eq:B-chain-homotopy}
+\end{equation}
+satisfies $\partial\mathsf H+\mathsf H\partial=I+P_c^{\otimes4}$.
+For an even one-chain, the projection is the sum of the four
+fundamental circles weighted by its cut parities.  Zero parities
+therefore make the chain a face boundary.  Conversely, every face
+boundary has even vertex degrees and zero cut parities.  The same
+tensor projection in degree two gives the six coordinate membrane
+classes, so $\dim H_2(\Torus;\Ftwo)=\binom42=6$ and the face code
+encodes six logical qubits.
+
+The dual sector has the same chain statement, with the actual
+dual-to-primal face map
+\begin{equation}
+ (y,J)\longmapsto
+ \left(y+\sum_{j\in J}e_j\pmod L,J^c\right).
+ \label{eq:B-dual-map}
+\end{equation}
+The joint valid syndrome space is the product of these two images.
+Local parity alone does not impose the required total winding.
+
+The fixed grouping is defined on the entire valid space.  Order the
+components by their sorted edge lists and make each zero-winding
+component a singleton.  Among the remaining nonzero winding labels,
+repeatedly choose a minimum-cardinality zero-sum subcollection with
+the prescribed lexicographic tie rule.  Removing any label from a
+minimal zero-sum subcollection leaves an independent set, since a
+dependent proper subset would contain a smaller zero sum.  Each
+group consequently contains at most five components and is erasable.
+Individual components in such a group can wind.  Their union, rather
+than each component separately, has zero winding.
+
+If a connected component has coordinate projections in arcs shorter
+than $L/2$, its intrinsic shortest cyclic box is unique.  In each
+coordinate the complementary gap longer than half the circle is
+unique; the shortest arc nests inside every other containing short
+arc.  The decoder fills an eligible singleton with the minimum number
+of faces inside this intrinsic box, resolving ties by the sorted
+selected-face list.  Other groups retain the prescribed whole-torus
+minimum and the same physical tie rule.
+
+The local minimum value also equals the unrestricted unit-Hamming
+minimum value.  For a coordinate interval $[0,a]$ with $2a<L$, define
+the following retraction on circle vertices:
+\begin{equation}
+ r(j)=
+ \begin{cases}
+ j,&0\le j\le a,\\
+ \max\{0,2a-j\},&a<j<L.
+ \end{cases}
+ \label{eq:B-box-retraction}
+\end{equation}
+Adjacent vertices map to equal or adjacent interval vertices, also
+across the seam.  Map an edge to the joining edge or zero and tensor
+these chain maps.  The resulting map fixes the box, commutes with
+boundary, and sends each face to at most one face.  Applying it to a
+global filling preserves its boundary and cannot increase its
+Hamming weight.  This proves equality of the minimum values and
+locality of the specified branch.  It does not identify every global
+minimum or replace the chosen sorted-face-list tie by another rule.
+These constructions are the fixed-decoder form of the cubical and
+grouping geometry used in thermal stability~\cite{BCHM13}.
+
+\subsection{The physical homology normalizer}
+
+\begin{lemma}[Even subgraphs with the physical homology constraint]
+\label{lem:FK-homology}
+In one sector let $w_e\ge0$ be finite and set
+$x_e=e^{-w_e}$ and $p_e=2x_e/(1+x_e)$.  Sample an FK configuration
+$\eta$ of cluster weight two on the vertex-edge torus, then choose
+$s$ uniformly in its binary cycle space $Z_1(\eta)$.  The marginal
+of $s$ is proportional to $\prod_{e\in s}x_e$ on all even subgraphs.
+For the winding map $h$, let $r_h(\eta)$ be its rank on $Z_1(\eta)$.
+Then
+\begin{align}
+ \Pr(h(s)=0\mid\eta)&=2^{-r_h(\eta)},\notag\\
+ N_{\wvec}:=\Pr(h(s)=0)
+ &=\mathbb E_\phi 2^{-r_h(\eta)}\ge1/16.
+ \label{eq:B-null-normalizer}
+\end{align}
+Conditioning the joint law on $h(s)=0$ gives the physical one-sector
+Gibbs syndrome law.  Ordinary FK is monotone in its edge parameters.
+If a syndrome event $A$ implies an increasing event $B$ of its
+containing FK graph, then
+\begin{equation}
+ \pi_{\wvec}^{\rm sector}(A)\le\phi(B)/N_{\wvec}.
+ \label{eq:B-conditioned-event}
+\end{equation}
+This is not a monotonicity assertion for the constrained syndrome law.
+\end{lemma}
+
+\begin{proof}
+The coupling is that of Grimmett--Janson~\cite[Theorems~3.1 and~3.3]{GJ09}.
+Its normalization can be checked directly.  On a graph with vertex
+set $V_G$, a support $\eta$ with $c(\eta)$ components has cycle-space
+dimension $|\eta|-|V_G|+c(\eta)$.  Multiplying its FK weight by the
+probability of a particular cycle-space member cancels the cluster
+factor $2^{c(\eta)}$.  For a fixed even $s$, summing over
+$\eta\supseteq s$ gives a weight proportional to
+\begin{equation}
+ \begin{split}
+ &2^{|V_G|}\sum_{\eta\supseteq s}
+   \prod_{e\in\eta}\frac{p_e}{2}\prod_{e\notin\eta}(1-p_e)\\
+ &\qquad=2^{|V_G|}\prod_{e\in s}\frac{p_e}{2}
+                   \prod_{e\notin s}(1-p_e/2).
+ \end{split}
+ \label{eq:B-even-marginal}
+\end{equation}
+After canceling the factor independent of $s$, the edge weight is
+$p_e/(2-p_e)=x_e$.  No division by $1-p_e$ occurs, so forced-open
+edges at $p_e=1$ are included.
+
+The preceding topology identifies physical syndromes with $\ker h$.
+Every fiber of the linear map $h|_{Z_1(\eta)}$ has the same size,
+giving Eq.~\eqref{eq:B-null-normalizer}; its rank is at most four.
+The conditioned open-graph marginal is proportional to
+$\phi(\eta)2^{-r_h(\eta)}$.  Sampling ordinary FK and then choosing
+a uniform null cycle without this reweighting would change the law.
+
+For parameter monotonicity, condition on all edges except $e=uv$.
+The FK opening probability is $p_e$ if $u,v$ are connected and
+$p_e/(2-p_e)$ otherwise.  Both probabilities increase with $p_e$
+and with the exterior configuration.  Coupled finite single-edge
+heat-bath updates preserve the order; their stationary laws give
+the usual FK comparison~\cite[Theorems~3.2 and~3.4]{GR02}.
+Deterministic edges can be fixed in advance or obtained by continuity
+of the finite partition functions.
+
+Finally, joint conditioning gives
+$\pi_{\wvec}^{\rm sector}(A)\le\phi(B)/N_{\wvec}$.
+Apply this to the two sectors separately and add their bad-event
+bounds.  No product of their two normalizers is needed for this
+union bound.
+\end{proof}
+
+\subsection{One-sided projection safety}
+
+\begin{lemma}[Projection-good noncriticality]
+\label{lem:projection-safety}
+For a connected edge set $C$, let $d_{\rm proj}(C)$ be the maximum
+length of its shortest containing cyclic coordinate arcs, taking
+value $L$ for a full-circle projection.  For
+$d_{\rm proj}(C)<L/2$ its box is unique.  Let $L\ge32$ and let
+$\tau\ge0$ be an integer such that $2\tau+1<L/2$.  Define $G_\tau$
+by requiring $d_{\rm proj}(C)\le\tau$ for every occupied component
+in both sectors.  For each $s\in G_\tau$ and every face update $f$,
+the original R1-B correction satisfies
+\begin{equation}
+ F(s)+f+F(s+\partial_2f)\in\im\partial_3.
+ \label{eq:B-projection-residue}
+\end{equation}
+The dual statement uses Eq.~\eqref{eq:B-dual-map}.  The destination
+syndrome need not remain in $G_\tau$.  In particular the condition
+holds for $\tau_A=\lfloor(L-3)/4\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Every old component in $G_\tau$ lies in a short box, is
+null-homologous, and is a singleton under the fixed grouping.  Its
+chosen correction is supported in its intrinsic hull.  Include every
+old component incident to any of the four vertices of $f$, including
+vertex-only contacts.  There are at most four, since distinct
+components have disjoint vertex sets.
+
+Lift the coordinates of $f$ to zero or one in its active directions
+and zero in its inactive directions.  Each incident component has a
+compatible lift extending by at most $\tau$ from the incident vertex.
+The affected components and the face boundary therefore lie in
+\begin{equation}
+ B_f=\prod_{i\ {\rm active}}[-\tau,1+\tau]
+       \times\prod_{i\ {\rm inactive}}[-\tau,\tau].
+ \label{eq:B-common-box}
+\end{equation}
+All sides are at most $2\tau+1<L/2$.  This cyclic-coordinate argument
+also covers a face crossing the torus seam: connected projected
+edges follow the short arcs, not their long complements.
+
+Each changed successor component lies in $B_f$, is even and
+null-homologous there.  Its intrinsic box nests in $B_f$.  Thus both
+the old and new chosen corrections lie in $B_f$, whether or not the
+new components satisfy the original cutoff.  Unaffected components
+and their fixed corrections cancel.  The residue in
+Eq.~\eqref{eq:B-projection-residue} is a two-cycle in the product of
+intervals $B_f$.  Tensoring interval contractions gives
+$H_2(B_f;\Ftwo)=0$, so the residue is a three-boundary, hence a
+stabilizer.  In the dual sector the proof is made in the dual complex
+and then mapped by Eq.~\eqref{eq:B-dual-map}; no unshifted
+identification of physical supports is used.  Births, deaths, splits
+and mergers are all included.
+
+For $L=4a,4a+1,4a+2,4a+3$, the values of $\tau_A$ are
+$a-1,a-1,a-1,a$, respectively, and each obeys $2\tau_A+1<L/2$.
+\end{proof}
+
+\subsection{The physical-output interface}
+
+\begin{proof}[Proof of Proposition~\ref{prop:thermal-interface}]
+Every full syndrome eigenspace has dimension $64$.  An independent
+stabilizer generating set has rank $n-6$, and character orthogonality
+gives orthogonal projectors of equal trace $2^{n-(n-6)}=64$.
+Redundant checks restrict the allowed labels without changing these
+dimensions.  Thus the Gibbs weights are
+$\pi_{\wvec}(s)\propto e^{-\wvec\cdot s}$ on the joint valid space,
+including at zero penalties.
+
+Each $D_sV$ is an isometry onto $P_s$, so $\ED$ is CPTP.  The
+operators $V^\dagger D_s^\dagger P_s$ are Kraus operators of $\DD$;
+their adjoint products sum to $\sum_sP_s=I$.  Orthogonality gives
+$\DD\ED=\idlog$, and equal syndrome dimensions give
+$\ED(I_{64}/64)=\rhow$.  These statements hold with an arbitrary
+untouched reference.
+
+Fix a logical/reference density operator $\sigma$ and write
+$\tau_s=(D_sV\otimes I)\sigma(D_sV\otimes I)^\dagger$.
+On the full syndrome block, a complete coupling $a$ realizes one
+aggregated energy-drop frequency, including when different local
+patterns have that same frequency.  With
+$s'=s+\operatorname{syn}(S_a)$ and $r_a(s)=r_a(\omega_a(s))$,
+\begin{equation}
+ (\mathcal L_a\otimes I)\ED(\sigma)
+ =\sum_s\pi_{\wvec}(s)r_a(s)
+       (S_a\tau_sS_a^\dagger-\tau_s).
+ \label{eq:B-full-coupling-drift}
+\end{equation}
+KMS gives $\pi_{\wvec}(s)r_a(s)=\pi_{\wvec}(s')r_a(s')$.
+The involution $s\leftrightarrow s'$ on all valid syndromes therefore
+cancels the pure syndrome transport:
+\begin{equation}
+ \sum_s\pi_{\wvec}(s)r_a(s)(\tau_{s'}-\tau_s)=0.
+ \label{eq:B-KMS-cancellation}
+\end{equation}
+Subtracting this expression from
+Eq.~\eqref{eq:B-full-coupling-drift}, the remaining summand vanishes
+for good pre-update syndromes by the trivial frame-residue condition.
+For the remaining syndromes its trace norm is at most two.  Hence
+\begin{equation}
+ \| (\mathcal L_a\otimes I)\ED(\sigma)\|_1
+ \le2\gamma_0\pi_{\wvec}(G^c).
+ \label{eq:B-one-coupling-budget}
+\end{equation}
+The $2n$ complete couplings sum to
+$4n\gamma_0\pi_{\wvec}(G^c)$, without an extra frequency-count
+factor.  The Hamiltonian and allowed Lamb shift are scalar on each
+full syndrome block and have zero initial commutator.  This is an
+identity on the initialized channel blocks, not a bound on the
+coherent generator acting on arbitrary operators.
+
+For $x=\ED(\sigma)$, Duhamel under the full CPTP semigroup yields
+\begin{equation}
+ (e^{t\Lind}\otimes I)x-x
+ =\int_0^t(e^{u\Lind}\otimes I)(\Lind\otimes I)x\,du.
+ \label{eq:B-Duhamel}
+\end{equation}
+Trace-norm contractivity for the Hermitian derivative bounds this by
+$4n\gamma_0t\pi_{\wvec}(G^c)$.  Taking the supremum over reference
+states proves the physical-output diamond bound.  Applying $\DD$
+and using its exact left-inverse identity proves the decoded bound;
+both can be capped by two.  Zero rates and zero frequencies cause
+no division.  This is the arbitrary-reference critical-syndrome
+cancellation of thermal memory~\cite[Secs.~V.B and~VI.B]{BCHM13},
+with the complete physical coupling normalization retained.
+\end{proof}
+
+\subsection{The prescribed correction}\label{p1:app:frame-rule}
+To construct \(D_s\), partition the components into groups whose winding
+classes sum to zero. For each group choose a filling of minimum area
+within its prescribed domain, counting one unit per face. Fix global
+orders on the edges and on the physical faces to resolve ties. Order occupied connected
+components by their sorted edge lists and put each zero-winding
+component in a singleton group. Among the remaining components,
+repeatedly choose a zero-sum subcollection of least cardinality,
+breaking ties by the lexicographically first increasing tuple of
+component positions. Each group has at most five components and is
+erasable, since its total winding vanishes.
+
+For a zero-winding singleton whose coordinate projections fit
+cyclic intervals of edge length strictly less than $L/2$, take its
+intrinsic box of shortest such intervals. Choose a minimum-face-count
+filling inside that box, breaking ties by the sorted selected
+physical-face list. For every other group use the whole-torus
+minimum with the same tie rule. Add the fillings modulo two in each
+sector and combine the primal and shifted-dual Paulis to obtain
+$D_s$. This fixed groupwise unit-face-Hamming prescription is denoted
+R1-B. In a single sector, $F(s)$ denotes the sum of its prescribed
+face-chain fillings, so $\partial_2F(s)=s$. The prescription does not
+depend on the penalties, and efficient evaluation is not assumed.
+
+For integer $\tau$ with $2\tau+1<L/2$, let $G_\tau$ require that
+every occupied component in both sectors have coordinate projection
+arcs of edge length at most $\tau$. The lower bound uses
+$\tau_A=\lfloor(L-3)/4\rfloor$ at $L\ge32$.
+Lemma~\ref{lem:projection-safety} shows that a single-face update
+starting in \(G_\tau\) preserves the decoded logical state. The
+flipped face combined with the prescribed corrections before and
+after the update acts as a stabilizer. We call this a trivial
+decoder-frame residue. The update may leave \(G_\tau\).

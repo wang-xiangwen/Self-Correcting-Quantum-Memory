@@ -1,0 +1,251 @@
+\section{Gibbs-preserving protection of the original thermal frame}
+\label{univ:app}
+
+\subsection{One simultaneous finite-region action}
+
+\begin{lemma}[Finite-region one-sided safety]
+\label{univ:region-safety}
+Let $X$ have effective side at most $r$ in the sense of
+Sec.~\ref{univ:sec}, and let $E$ be any Pauli supported in $X$.
+Suppose $L\ge32$, $s\in G_\tau$, and $2\tau+r<L/2$.  Then, up to
+a scalar phase,
+\begin{equation}
+ E D_sV=c_E(s)D_{s+\operatorname{syn}E}V,
+ \qquad |c_E(s)|=1.
+ \label{univ:safe-intertwiner}
+\end{equation}
+The scalar is independent of the logical state.  No condition is
+placed on the destination syndrome or any intermediate syndrome.
+\end{lemma}
+
+\begin{proof}
+Work first in one sector.  Let $p$ be the face chain of $E$ in that
+sector and let $U$ be a vertex box for $X$ with sides at most $r$.
+Collect all old occupied components incident to any vertex of $X$,
+including vertex-only contacts.  Since every old component has
+projection extent at most $\tau$, these components and $p$ lift into
+the box $B$ obtained by extending $U$ by $\tau$ at both ends of every
+coordinate.  Its sides have length at most $r+2\tau<L/2$.
+The same cyclic-arc construction works across a torus seam.
+
+Components not incident to the vertices of $X$ have no contact with
+$\partial_2p$.  They remain unchanged and cannot attach to a changed
+component.  Every changed successor component is a connected part of
+the symmetric difference between the affected old chains and
+$\partial_2p$, and lies in $B$.  It is even and null-homologous.
+All affected old and new components are therefore zero-winding
+singletons in the fixed R1-B grouping.  Their intrinsic short boxes
+nest in $B$, so their prescribed corrections lie in $B$ by the
+definition in Sec.~\ref{sec:setup}.  Unchanged components have
+identical prescribed corrections and cancel, even if their positions
+in the ordered component list change.
+
+It follows that $F(s)+p+F(s+\partial_2p)$ is a two-cycle in $B$.
+Since a product of intervals has $H_2(B;\Ftwo)=0$, this cycle is a
+three-boundary.  This proves the single-sector stabilizer residue.
+Perform the same argument on the \emph{actual} dual face chains,
+then map back by Eq.~\eqref{eq:B-dual-map}; the effective-side
+definition already includes their vertices.  Combining the two sector
+residues produces only a scalar Pauli phase and a stabilizer on the
+code space, proving Eq.~\eqref{univ:safe-intertwiner}.  The box argument treats the region update as one operation and uses only the incoming syndrome.
+\end{proof}
+
+\subsection{Corrected logical columns and global stationarity}
+
+Let $\{L_u\}_{u=1}^{4096}$ be the Hermitian Pauli basis on the six
+logical qubits, with $L_1=I_{64}$.  Define the blockwise corrected
+logical operators
+\begin{equation}
+ \widetilde L_u=\sum_s D_sVL_uV^\dagger D_s^\dagger.
+ \label{univ:corrected-pauli}
+\end{equation}
+The summands act on orthogonal full syndrome blocks.  Thus
+$\|\widetilde L_u\|=1$, and $\widetilde L_u$ commutes with
+$\mathfrak A$ and $\Hw$.  Directly from the specified encoder,
+\begin{equation}
+ \ED(L_u/64)=\widetilde L_u\rhow.
+ \label{univ:column}
+\end{equation}
+This definition works in the fixed logical basis of $V$; it does not
+select a different encoder or decoder.
+
+Put $P_G=\sum_{s\in G_\tau}P_s$ and
+$\rho_B=\sum_{s\notin G_\tau}\syngibbs(s)P_s/64$, with
+$p_B=\Tr\rho_B$.  Lemma~\ref{univ:region-safety} implies
+\begin{equation}
+ [Eg,\widetilde L_u]P_G=0
+ \quad (g\in\mathfrak A)
+ \label{univ:protected-commutator}
+\end{equation}
+whenever the core $E$ has the required support.  Indeed $g$ is
+scalar on each incoming block, and Eq.~\eqref{univ:safe-intertwiner}
+intertwines the same logical Pauli on its input and output blocks.
+
+Products of two operators with Pauli cores in the same $X_a$ again
+have such cores: Pauli conjugation preserves $\mathfrak A$, and the
+product of the two cores is supported in $X_a$.  In particular
+$S_a^\dagger S_a$ is a sum of admissible $Eg$ terms.  Applying the
+lemma directly to each product core gives
+$[S_a^\dagger S_a,\widetilde L_u]P_G=0$.  This step applies the one-sided lemma once to the full product core.
+
+For any $S,X,\rho$ one has the exact identity
+\begin{equation}
+ \mathcal D_S(X\rho)-X\mathcal D_S(\rho)
+ =[S,X]\rho S^\dagger
+       -\tfrac12[S^\dagger S,X]\rho.
+ \label{univ:dissipator-identity}
+\end{equation}
+Use total $\mathcal M(\rhow)=0$ only after summing all terms.
+Equations~\eqref{univ:protected-commutator} and
+\eqref{univ:dissipator-identity} yield
+\begin{align}
+ \mathcal M(\widetilde L_u\rhow)
+ ={}&-i\sum_a[H'_a,\widetilde L_u]\rho_B\notag\\
+ &+\sum_a\left([S_a,\widetilde L_u]\rho_BS_a^\dagger
+ -\tfrac12[S_a^\dagger S_a,\widetilde L_u]\rho_B\right).
+ \label{univ:bad-drift}
+\end{align}
+No summand is assumed to fix $\rhow$.  The stabilizer Hamiltonian
+has zero commutator with every corrected logical column and contributes
+nothing.  Since $\|\rho_B\|_1=p_B$, each dissipator costs at most
+$3\|S_a\|^2p_B$, and each Hamiltonian term at most
+$2\|H'_a\|p_B$.  Hence
+\begin{equation}
+ \|\mathcal M\ED(L_u/64)\|_1\le\Gamma(L)p_B.
+ \label{univ:column-drift}
+\end{equation}
+
+For a logical/reference density operator $\sigma$, its Pauli
+expansion is
+\begin{equation}
+ \begin{gathered}
+ \sigma=\frac1{64}\sum_u L_u\otimes c_u,\\
+ c_u=\Tr_{\rm log}[(L_u\otimes I)\sigma],\qquad
+ \|c_u\|_1\le1.
+ \end{gathered}
+ \label{univ:reference-expansion}
+\end{equation}
+The last bound follows by trace-norm duality, since
+$|\Tr[(L_u\otimes U)\sigma]|\le1$ for any unitary $U$ on the
+reference.  Therefore
+\begin{equation}
+ \| (\mathcal M\otimes\mathrm{id})(\ED\otimes\mathrm{id})(\sigma)\|_1
+ \le4096\Gamma(L)p_B.
+ \label{univ:reference-drift}
+\end{equation}
+The identity column actually has zero drift, but the convenient
+constant $4096$ suffices.  Full CPTP-semigroup contraction in the
+Duhamel identity bounds the physical-output error by
+$4096t\Gamma(L)p_B$.  Applying the original $\DD$ and using
+$\DD\ED=\idlog$ gives the decoded bound.  Capping by two is valid
+for both differences of channels.  This establishes the operational
+version of the known protected-observable mechanism
+of Ref.~\cite[Theorem~1]{CLBT10}, including all six logical qubits
+and arbitrary references.
+
+\subsection{Uniform static tail and the strength normalization}
+
+\begin{proof}[Completion of Theorem~\ref{thm:A-cold-local-kernels}]
+The root-shell argument of Appendix~\ref{app:ising} applies to every
+integer cutoff $\tau$ with $1\le k=\tau+1<L/2$.  In particular,
+uniformly for finite $w_i\ge w_0$,
+\begin{equation}
+ \syngibbs(G_\tau^c)\le
+ \min\{1,32L^4B_4(k)\alpha_I^{\lfloor k/R_I\rfloor}\}.
+ \label{univ:static-tail}
+\end{equation}
+We multiply the tail bound for each sector by $16$ and then add the two
+bounds. This argument requires no monotonicity of the physical syndrome
+law conditioned on zero winding.
+
+For $\tau_r$ in Eq.~\eqref{univ:bound},
+$2\tau_r+r<L/2$ and $k\ge(L-2r-3)/4$.  With
+$B_4(k)\le80k^3$, spend half the decay to absorb the shell factor:
+\begin{align}
+ p_B&\le C_0(w_0,r)L^4e^{-\lambda_I L/8},\notag\\
+ C_0(w_0,r)&=2560\alpha_I^{-1}
+       \left(\frac6{e\lambda_I}\right)^3
+       e^{\lambda_I(2r+3)/8}.
+ \label{univ:static-envelope}
+\end{align}
+Here $\alpha_I^{\lfloor k/R_I\rfloor}\le
+\alpha_I^{-1}e^{-\lambda_I k}$ and
+$\sup_{v\ge0}v^3e^{-\lambda_I v/2}=(6/(e\lambda_I))^3$.
+Combining this with Eq.~\eqref{univ:reference-drift} and
+$\Gamma(L)\le JL^4$ proves the stated constants and size threshold.
+Finite range alone would not control a generator whose rates grow
+exponentially with $L$; Eq.~\eqref{univ:strength} supplies that
+independent quantitative hypothesis.
+\end{proof}
+
+\subsection{Exponential truncation and total stationarity}
+\begin{proof}[Proof of Corollary~\ref{cor:A-cold-quasilocal}]
+Write $W(|s\rangle\otimes|\psi\rangle)=D_sV|\psi\rangle$.
+Equal syndrome-block dimensions make $W$ unitary onto the physical
+Hilbert space.  Decompose the specified encoder into its good and
+bad incoming parts,
+\begin{equation}
+ E_G(Y)=W(\pi_G\otimes Y)W^\dagger,\qquad
+ E_B(Y)=W(\pi_B\otimes Y)W^\dagger,
+ \label{univ:split-encoder}
+\end{equation}
+with $\Tr\pi_B=p_B$ and $\ED=E_G+E_B$.
+
+Every genuinely local linear map $K$ has a local Pauli left/right
+expansion $K(Z)=\sum_{P,Q}k_{PQ}PZQ^\dagger$.  Under the box
+condition of Lemma~\ref{univ:region-safety}, its intertwiners give
+\begin{equation}
+ K E_G(Y)=W(B_K\otimes Y)W^\dagger
+ \label{univ:local-factorization}
+\end{equation}
+for one syndrome matrix $B_K$, independent of $Y$.  Explicitly its
+terms are
+\[
+ \syngibbs(s)k_{PQ}c_P(s)\overline{c_Q(s)}
+ |s+\operatorname{syn}P\rangle\langle s+\operatorname{syn}Q|
+\]
+summed over good $s,P,Q$.  The two output syndromes can differ;
+Eq.~\eqref{univ:local-factorization} retains their coherences.
+
+Take $\ell=\lfloor L/8\rfloor$ and
+$\tau=\lfloor(L-2r-4\ell-3)/4\rfloor$. For all sufficiently large
+$L$, $2\tau+r+2\ell<L/2$ and the same good set works for every
+truncated support. Write $K=\sum_jK_j^{(\ell)}$, $\Delta=\sum_jM_j-K$,
+and $B=\sum_j B_{K_j^{(\ell)}}$. Then
+$\|\Delta\|_{1\to1}\le JL^4\varepsilon_\ell$ and
+$\|K\|_{1\to1}\le JL^4(1+\varepsilon_\ell)$.
+Since $H_{\rm stab}$ commutes with every encoded input, total
+stationarity implies $(K+\Delta)(\rhow)=0$. Taking $Y=I_{64}/64$
+in Eq.~\eqref{univ:local-factorization} after summing the terms gives
+\begin{align}
+ \|B\|_1
+ &=\|K E_G(I_{64}/64)\|_1 \notag\\
+ &\le \|\Delta(\rhow)\|_1 + \|K E_B(I_{64}/64)\|_1
+ \le JL^4[\varepsilon_\ell+(1+\varepsilon_\ell)p_B].
+ \label{univ:quasi-residual}
+\end{align}
+For each Hermitian logical Pauli $L_u$,
+\[
+ \|L_u/64\|_1=1,\qquad
+ \|E_B(L_u/64)\|_1=p_B,\qquad\text{and}\qquad
+ \|\ED(L_u/64)\|_1=1 .
+\]
+The good contribution
+\[
+ KE_G(L_u/64)=W(B\otimes L_u/64)W^\dagger
+\]
+has trace norm $\|B\|_1$.
+Adding the bad part and the truncation remainder gives
+\[
+ \|\mathcal N\ED(L_u/64)\|_1
+ \le 2JL^4[\varepsilon_\ell+(1+\varepsilon_\ell)p_B].
+\]
+Equation~\eqref{univ:static-tail} at this cutoff yields
+$p_B\le C_0(w_0,r)L^4 e^{-\lambda_I L/16}$.
+Also $\varepsilon_\ell\le Ae^\alpha e^{-\alpha L/8}$. The reference
+expansion \eqref{univ:reference-expansion}, followed by contraction
+of the full CPTP semigroup in Duhamel's identity, proves
+Eq.~\eqref{univ:quasi-memory}. The physical induced norms suffice
+because the reference is attached only after the fixed number of
+logical Pauli columns have been bounded.
+\end{proof}

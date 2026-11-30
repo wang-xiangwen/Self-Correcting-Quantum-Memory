@@ -1,0 +1,448 @@
+\section{Signed relaxation by a chamber decomposition}
+\label{crit:app}
+
+We give the comparison on the cubic \(d\)-torus for \(d=3,4\).
+The syndrome law \(\pi\) has weight \(x^{|s|}\) on even edge sets of
+zero total homology, where \(x=e^{-w}=\tanh K\). Let \(K_s\) be a
+filling of \(s\) and let \(\chi\) be a nontrivial character of the
+two-dimensional homology. The native plaquette updates have rates
+\(r_F(s)\ge g\) and satisfy detailed balance. Their signed form is
+\[
+ \begin{split}
+ \mathcal E_\chi(f)&=\tfrac12\sum_{s,F}\pi(s)r_F(s)\\
+ &\quad\times[f(s)-\chi([K_s+F+K_{s+\partial F}])f(s+\partial F)]^2 .
+ \end{split}
+\]
+The choice of fillings changes only the gauge of this form. All chains
+in the proof, except for the winding of lifted walks, are mod two.
+
+\begin{theorem}[Logical gap near the transition]
+\label{crit:thm:pinched-gap}
+The dimension of the loop sector is $d\in\{3,4\}$. Write \(K_c=K_c(\mathbb Z^d)\) and \(w_c=-\log\tanh K_c\).
+Let \(m(K)\) be the axial Ising
+inverse correlation length for \(K<K_c\), extended by zero for
+\(K\ge K_c\). For \(K\) in a fixed neighborhood of \(K_c\), all
+sufficiently large integers \(L\), and integers \(1\le R\le c_0L\),
+\begin{equation}
+ \begin{split}
+ \mathcal E_\chi(f)&\ge g\exp\!\bigl\{-C\bigl[R+(L/R)\log(R+1)\\
+ &\qquad\quad{}+\log L+m(K)L\bigr]\bigr\}\|f\|_\pi^2.
+ \end{split}
+ \label{crit:eq:chamber-width}
+\end{equation}
+The same bound holds with the term \(m(K)L\) omitted if
+\((K_c-K)_+R^2\le c_1\). Constants are uniform in the stated
+neighborhood and in \(\chi\). In four dimensions this applies to
+each of the 4095 nontrivial logical characters of the complete
+single-face bath. In particular, taking \(R=\lfloor\sqrt{L\log L}\rfloor\)
+gives
+\begin{equation}
+ \lambda_{{\rm fib},L}(w)\ge g\exp[-C\sqrt{L\log L}]
+ \label{crit:eq:chamber-gap}
+\end{equation}
+at \(w_c\) and uniformly for \(0\le w-w_c\le c/(L\log L)\).
+\end{theorem}
+
+\subsection{Conditional parity and winding witnesses}
+\label{crit:sub:chamber-tags}
+
+Pick a coordinate sheet \((i,j)\) on which the character is negative.
+Place \(M=\lfloor L/(4R+1)\rfloor\) winding tubes along \(i\) at
+evenly spaced stations on the \(j\)-circle, with transverse boxes of
+radius \(R\). Station spacings differ by at most one and sum to \(L\).
+Choose \(c_0\) small so the tubes are disjoint and the cylinder
+spanning an adjacent pair has an embedded rectangular transverse box
+of diameter \(O(R)\), also at the seam.
+
+Partition the axial circle into \(n=\lfloor L/(2R+1)\rfloor\) intervals.
+The first \(n-1\) have length \(2R+1\) and the last has the remaining
+\(\rho=L-n(2R+1)\) sites in addition. Each interval times the
+transverse box is a chamber. Include just one axial edge between
+successive chambers at a common transverse position to be specified.
+All omitted edges, including those between chambers, are part of the
+conditioned exterior \(b\). In four dimensions include the other
+syndrome type in \(b\).
+
+The exterior fixes an even source set in each tube. For a tube choose
+a representative \(r\) with that boundary and put \(\tau=[s+r]_i\).
+Every even chain has the same parity on each of the one-edge cuts,
+by summing its boundary over the chambers between two cuts. Thus at
+each such edge \(e\), \(s_e=r_e+\tau\). The tube has one axial
+homology bit. The total homology restriction on the tag vector is
+one parity constraint for any feasible exterior. For each admissible
+vector, the tube law factors across chambers: cut edges are fixed,
+they shift the chamber sources by their endpoints, and the remaining
+constraints and weights are chamberwise. The shifted source sets are
+even for either tag since both incident cut values change together.
+
+For a fixed source set \(S\), augment the tube syndrome by a support
+\(\omega\) with joint weight
+\(\mathbf 1_{\{s\subseteq\omega,\,\partial s=S\}}x^{|\omega|}
+(1-x)^{|E\setminus\omega|}\). The support marginal is free FK at
+\(p=2x/(1+x)\) conditioned on source compatibility, an increasing
+event. Given the support, the syndrome is uniform on its affine
+cycle space. Suppose an increasing event \(W\) supplies a specified
+open axial winding and has free probability at least \(p_*\).
+Association and toggling this winding give both tags probability at
+least \(B^{-1}\) before tag conditioning, and give
+\(\mathbb P(W\mid\tau)\ge B^{-1}\) for either tag, where \(B=2/p_*\).
+The support law given \(W\) is identical in the two tags. Translating
+the conditional tag law \(\mu_b\) by an even vector on at most two
+stations has density at most \(B^2\).
+
+To choose \(W\), let \(a_j\) be the center of the regular cube in
+chamber \(j\), including the unextended part of the last chamber.
+In a free cube of radius \(R\) the center connects to some vertex
+\((R,v_\perp)\) on the positive axial face with probability at least
+\(c(R+1)^{-(d-1)}e^{-m(K)(R+1)}\). Indeed, the modified Simon cut
+inequality~\cite[Lemma~2.7 and the proof of Theorem~2.1]{DT16}
+iterated on translated copies of the cube bounds the two-point
+function at \(Ne_i\) by the outgoing cut sum to the power
+\(\lfloor N/(R+1)\rfloor\). Each exit moves the center by at most
+\(R+1\) in the axial coordinate. Taking the axial decay rate gives a
+cut sum at least \(e^{-m(K)(R+1)}\). At criticality use the
+finite-set criterion and above \(K_c\) use monotonicity. Dividing by
+the number of outgoing edges and rotating the cube gives the stated
+vertex. Reflection supplies the same lower bound on the opposite
+face at \((-R,v_\perp)\).
+
+Use this common transverse offset for the cut edges in all tubes.
+In a regular chamber require open paths from \(a_j\) to both ports
+\(a_j\pm Re_i+v_\perp\). In the last chamber the exit is
+\(a_{n-1}+(R+\rho)e_i+v_\perp\). Connect it to the shifted center
+in its shifted cube and require the \(\rho\) axial edges between
+the two centers. Require all cut edges open. Free subgraph comparison,
+association and the single-edge floor \(x\) show that this event
+satisfies
+\begin{equation}
+ \log B\le C[R+(L/R)\log(R+1)+m(K)L].
+ \label{crit:eq:chamber-weight}
+\end{equation}
+The paths give a deterministic closed walk \(\Gamma\) of integer axial
+winding one. Its successive anchors \(a_j\) have axial gaps \(O(R)\)
+and each intervening segment lies in a lifted box of diameter \(O(R)\).
+
+\paragraph{A finite-box temperature comparison.}
+We also use the critical port \(v_\perp\) at nearby couplings. In a
+free box of side lengths \(O(R)\), the critical infrared bound gives
+the two-point matrix \(G\) maximal row sum \(O(R^2)\), and maximal
+squared row norm \(O(R)\) in three dimensions and \(O(\log(R+1))\) in
+four dimensions~\cite[Eq.~(1.6)]{DCP25}. The four-spin
+inequality~\cite{Lebowitz74} gives \(0\le\partial_KG\le GAG\) entrywise
+for adjacency matrix \(A\). For the maximal row sum \(a\) and row
+norm \(b\), their upper derivatives are at most \(2d a^2\) and
+\(2dab\), since \(\|G\|_{2\to2}\le a\). Integration and monotonicity
+preserve both row bounds up to constants for
+\(K\le K_c+cR^{-2}\) in a fixed neighborhood. Summing the two
+cross-pairings over the second edge bounds the variance of the sum
+of edge spin products by \(C|E|b^2\).
+In FK natural parameter \(h=\log(e^{2K}-1)\), the second derivative
+of the log partition sum \(F(h)\) is the open-edge count variance.
+Conditioning on the Ising spins gives conditional variance at most
+\(|E|\) and conditional mean affine in the spin-product sum.
+Thus \(F''\le CR^4\) for \(d=3\), and \(F''\le CR^4\log(R+1)\)
+for \(d=4\). For \(a=h(K_c)-h(K)\ge0\), the likelihood ratio and
+Cauchy--Schwarz give, for any event \(D\),
+\[
+ \begin{split}
+ \phi_{h(K_c)}(D)^2&\le \phi_{h(K_c)-a}(D)\\
+ &\quad\times e^{F(h(K_c)+a)-2F(h(K_c))+F(h(K_c)-a)}.
+ \end{split}
+\]
+When \((K_c-K)R^2\le c_1\), the factor is at most polynomial in
+\(R+1\). Thus each critical port connection retains an
+inverse-polynomial lower bound in this window. More explicitly, the
+axial connection between the centers of two cubes reflected across
+their common face is at least \(c(R+1)^{-2(d-1)}e^{-2m(K)(R+1)}\)
+by association and the cut bound. The two centers are \(2R\) apart.
+Using this connection at criticality and applying the likelihood
+ratio in the two-cube box, its probability at nearby couplings is at least
+\(c(R+1)^{-8}\) for \(d=3\). On the other side of \(K_c\), use
+monotonicity. This proves \eqref{crit:eq:chamber-weight} with the mass
+term omitted under the window condition of the theorem.
+
+\subsection{Native words in chambers and across adjacent tubes}
+\label{crit:sub:chamber-words}
+
+Within a chamber choose coordinate-ordered paths from one corner to
+every vertex. An edge and the two paths to its endpoints bound a
+one-cell-wide strip of \(O(R)\) plaquettes. Flipping along the strip
+keeps its partial boundary within the paths and one transverse edge.
+Decompose any even set \(E\) deterministically into closed trails
+and fill in trail order with these strips. Completed paths telescope.
+The resulting word fills \(E\), has polynomial length, and at any
+prefix has boundary \(\Delta\) with at most \(CR\) edges in
+\(\Delta\setminus E\), contained in a bounded number of connected
+edge sets of length \(O(R)\).
+
+Across an adjacent pair use the full native cylinder and
+\(E=\Gamma_m+\Gamma_{m+1}\). It is an even set with zero axial class.
+The following scan needs only \(E\) and the reference walk \(\Gamma_m\).
+Cut a deterministic trail decomposition at successive visits to one
+transverse slice. Attach the resulting ends to a slice root by fixed
+paths of length \(O(R)\). The lifted axial displacement between such
+visits is \(0\) or \(\pm L\), so the rooted segments have winding zero
+or \(\pm1\). Scan zero-winding segments at once and pair the others in
+order. The zero class of \(E\) gives even parity for the nonzero
+segments. Reversing one of a pair changes its winding sign and leaves
+its mod-two edges unchanged. There is at most one buffered segment.
+At any stage all extra slice paths in the prefix telescope except
+those of the current trail, the buffered segment, and the active job.
+There are a bounded number of these paths.
+
+Each zero-winding job lifts to a closed walk. Split it into pieces
+of at most \(R\) steps and attach each piece endpoint to the nearest
+axial anchor of the lifted reference walk by a path of length
+\(O(R)\). Close each piece by its two attachments and the reference
+segment between them. The closed piece lies in a lifted box of
+diameter \(O(R)\), where the chamber strip scan applies. Between pieces,
+the attachments telescope except at the start and current endpoint,
+and the reference segments lie on the open walk. At completion they
+cancel because the lift closes. Therefore at every slot the edges of
+\(\Delta\) outside \(\omega\) are covered by a bounded number of
+connected sets of size \(O(R)\), including the extra slice paths.
+The length is polynomial in \(L\). Both scans use only native faces.
+
+\subsection{Signed ring comparison and readout}
+\label{crit:sub:chamber-ring}
+
+For each tag vector choose reference syndromes from the tube
+representatives, using the straight axial circle through the cut
+edges to change the tag. Fill the difference from a reference
+syndrome separately in each chamber. Gauging by these fillings makes
+all chamber face moves positive, since a chamber has trivial second
+homology. The gauged sign of an adjacent pair flip is that of the
+straight strip between its two reference axes, including the two
+reference fillings. The bridge word plus its endpoint chamber
+fillings differs from that strip by a closed two-chain in the full
+pair cylinder, where \(H_2=0\). The product of signs around the station
+ring is \(-1\): the reference fillings cancel and the strips sum to
+the selected coordinate sheet. At any ring prefix only two tags can
+have changed. Signed telescoping, Cauchy--Schwarz and the tag density
+bound give, for the conditional gauged mean \(F_b\),
+\begin{equation}
+ 4\mathbb E_{\mu_b}F_b^2\le MB^2\sum_m
+ \mathbb E_{\mu_b}[F_b(\tau)-\epsilon_m(b,\tau)F_b(\tau')]^2 .
+ \label{crit:eq:tag-ring}
+\end{equation}
+
+Given \(b,\tau\), tensorize the variance over chambers. For independent
+chamber samples \(X,Y\), the word for \(E=X+Y\) has prefix \(\Delta\)
+determined by \(E\) and the slot. The injection
+\((X,Y)\mapsto(X+\Delta,Y+\Delta)\) preserves \(E\) and costs at most
+\(x^{-2CR}\), since the product occupation on \(E\) is unchanged.
+The path inequality and the rate floor bound each conditional
+variance by \(g^{-1}L^C e^{CR}\) times the chamber's native energy.
+The chamber face sets are disjoint. The averaged conditional variance
+\(V\) is therefore at most \(g^{-1}L^C e^{CR}\mathcal E_\chi(f)\).
+
+For the bridge sample the two active supports conditioned on their
+tags and on \(W\). Toggling their chosen cycles gives the new tags.
+The two endpoint densities relative to their conditional laws are
+at most \(B^2\). After averaging over \(b,\tau\), the augmented input
+density is at most \(B^2\) relative to the global joint law with
+the physical homology constraint. Extend the support off the active
+tubes by independent Bernoulli\((x)\) edges where the syndrome is
+absent. At a slot record \(D=\Delta\setminus\omega\) and map
+\((s,\omega)\) to \((s+\Delta,\omega\cup D,D)\). Deleting \(D\)
+recovers the old supports, the two cycles and the prefix, so this is
+injective. The count of possible records is at most \(L^C e^{CR}\):
+each connected container has size \(O(R)\), and there are only a
+bounded number. The weight ratio is at most \(e^{CR}\). This estimate
+uses the global law at every slot because a prefix can change the
+conditioned exterior. The mean squared signed bridge difference
+\(D_m\) is consequently at most \(B^2g^{-1}L^Ce^{CR}\mathcal E_\chi(f)\).
+
+Comparing each conditional mean with its bridge endpoint costs
+\(B^2V\) at the input and \(B^4V\) at the output, where the extra
+\(B^2\) translates the tags. Thus the averaged summand in
+\eqref{crit:eq:tag-ring} is at most \(3D_m+3B^2(1+B^2)V\).
+Adding the conditional variance proves
+\(\|f\|_\pi^2\le g^{-1}L^C B^6e^{CR}\mathcal E_\chi(f)\).
+In four dimensions a nontrivial full character is negative on some
+coordinate sheet in one of the two CSS factors. The other factor is
+a spectator and its native form is nonnegative. This proves the
+theorem in both dimensions.
+
+The mass bound in Eq.~\eqref{crit:eq:chamber-width} gives inverse gap
+\(g^{-1}e^{o(L)}\) along every \(w_L\to w_c\). Indeed \(m(K)\to0\)
+from below by finite-distance continuity, the axial infimum formula,
+and zero critical mass. For the thermal-frame lifetime, combine this
+with the no-jump lower bound and the lifetime upper bound from the
+signed gap in Eq.~\eqref{eq:B-gap-time}. Along these sequences, the log
+lifetime divided by the linear size tends to zero for either readout,
+provided the rate bounds are uniform.
+Choosing \(R=\lfloor\sqrt L\rfloor\) under the
+finite-box window also retains the upper time scale
+\(g^{-1}e^{C\sqrt L\log L}\) on the wider cold interval
+\(0\le w-w_c\le c/L\). The mass bound at
+\(R=\lfloor(L\log L)^{1/4}\rfloor\) also gives the upper scale
+\(g^{-1}e^{C(L\log L)^{3/4}}\) on the larger interval
+\(0\le w-w_c\le c(L\log L)^{-1/2}\). The full Gibbs replacement uses
+the unsigned gap in Appendix~{\textup{P4, D}}.
+
+\begin{corollary}[Critical loss for arbitrary encodings]
+\label{crit:cor:encoding}
+For the complete single-face heat bath, with attempt rate \(\gamma\)
+and the coherent part of Eq.~\eqref{eq:bath}, at \(w=w_c\) or
+\(0\le w-w_c\le c/(L\log L)\) the physical channel is within
+\(\delta\in(0,1)\) in unhalved diamond norm of the syndrome
+measure-and-prepare channel \(\mathcal M_t\) at times
+\[
+ t\ge C\gamma^{-1}e^{C\sqrt{L\log L}}[L^4+\log(1/\delta)] .
+\]
+For every \(m\ge2\), every CPTP encoding of an \(m\)-dimensional
+input and every CPTP final recovery, the error is at least
+\(2(1-1/m)-\delta\) at these times.
+\end{corollary}
+
+\begin{proof}
+Use Eq.~\eqref{crit:eq:chamber-gap} in the logical diagonal bound
+\eqref{ae:eq:diag-error}, whose logarithmic source prefactor is
+\(O(L^4)\), and the coherence bound of Theorem~\ref{ae:thm:coherence}, which
+is uniform in the stated compact penalty interval. The resulting
+distance to \(\mathcal M_t\) is at most \(\delta\). The maximally
+entangled input test for entanglement-breaking channels gives the
+stated threshold as in Eq.~\eqref{ae:eq:arbitrary-error}.
+\end{proof}
+
+\subsection{Protection from a one-arm bound at the update face}
+
+\begin{proposition}[Critical protection]
+\label{crit:prop:protection}
+Use the canonical thermal frame and the complete single-face bath
+of Sec.~\ref{sec:setup} with rate cap $\gamma_0$. At every finite
+homogeneous $w\ge w_c$, for all sufficiently large integer $L$ and
+all $t\ge0$,
+\[
+ \| e^{t\Lind}\ED-\ED\|_\diamond
+ \le \min\{2,C\gamma_0 t L^2(\log L)^5\}.
+\]
+The same bound applies to the decoded error with the original
+geometric readout $\DD$. The constant $C$ and the starting size can
+be chosen uniformly for $w\ge w_c$.
+\end{proposition}
+
+The estimate uses a one-current reflection at an update face. We
+state it for the unconstrained even graph before conditioning on
+the physical homology.
+
+\begin{lemma}[Folded-current arm bound]
+\label{lem:A-folded-current}
+Let $n=\lfloor L/16\rfloor$ and fix a side $F$ of the radius-$n$
+coordinate box centered at $o$ in $\mathbb T_L^4$. Under the
+unconstrained homogeneous even-subgraph law with edge activity
+$\tanh K$, the probability of an occupied path in this box from $o$
+to $F$ is at most $g_K(2ne_1)$, where
+$g_K(z)=\langle\sigma_0\sigma_z\rangle_{\mathbb T_L^4,K}$.
+\end{lemma}
+
+\begin{proof}
+The occupied edges are the odd edges of a sourceless integer current
+with weight $\prod_e K^{n_e}/n_e!$. Reflect the box across $F$ and
+call the reflected root $o'$. The adjacent boxes embed also at odd
+$L$. Pair each edge on the first side off the reflection plane with
+its image, including edges ending on the plane. Freeze all unpaired
+counts and the total on each pair. For a total $m$, label the $m$
+units: assigning each unit to one of the two edges gives weight
+$K^m/m!$ per assignment after expanding the binomial coefficient.
+A sourceless assignment with the prescribed arm has a path of
+positive pair totals reaching the plane. Choose such a first-hit
+path from the totals alone, and switch the side of its first
+labeled unit on each edge. At interior vertices and their images
+the parity changes twice. At the endpoint on the plane both changes
+occur at the same vertex. Only $o$ and $o'$ become sources.
+The path and selected labels are the same after switching, so this
+is a weight-preserving injection into currents with these two
+sources. Their partition sum divided by the sourceless sum is
+$g_K(o'-o)=g_K(2ne_1)$. The three-dimensional readout uses the same
+local reflection \cite{OSCC}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{crit:prop:protection}]
+
+Fix a complete coupling and let $f$ be its update face in the
+affected syndrome complex. Take $\tau=\lfloor(L-3)/4\rfloor$. If
+all old components incident to any vertex of $f$ have coordinate
+arcs of length at most $\tau$, the frame residue is trivial.
+Indeed, the common box in Eq.~\eqref{eq:B-common-box} contains the
+affected old and new components and their intrinsic boxes. Each is
+a zero-winding singleton. The edge lists and winding labels of all
+other components are unchanged. In particular, the ordered list of
+nonzero-winding components and its zero-sum grouping are unchanged,
+so all unaffected fillings cancel. The remaining residue is a
+two-cycle in the common contractible box. The shifted dual map
+gives the same argument for the other syndrome complex.
+
+Set $n=\lfloor L/16\rfloor$. If the component of a vertex of $f$
+has no arm to the boundary of its embedded box $\Lambda_n$, that
+component lies in $\Lambda_{n-1}$ and each of its coordinate arcs
+has length at most $2(n-1)\le\tau$. The bad mass for this coupling
+is thus bounded by a union over four arm events in a single
+syndrome sector.
+
+For each corner take the union over its eight box sides. By
+Lemma~\ref{lem:A-folded-current} and Griffiths monotonicity, each
+side costs at most $g_K(2ne_1)\le g_{K_c}(2ne_1)$ when
+$K=\operatorname{artanh}(e^{-w})\le K_c$. Condition the Ising spins
+on the exterior of disjoint boxes of radius $\lfloor n/3\rfloor$
+centered at the two endpoints. The interiors are conditionally
+independent. Ferromagnetic comparison bounds the absolute
+conditional center magnetization in each by the plus-boundary
+magnetization, at most $C n^{-1}(\log n)^{5/2}$ by
+Ref.~\cite[Theorem~1.4]{EGPS25}. Hence
+\[
+ g_{K_c}(2ne_1)\le C L^{-2}(\log L)^5 .
+\]
+
+The physical sector conditions the even subgraph on zero winding.
+The normalization in Eq.~\eqref{eq:B-null-normalizer} is at least
+$2^{-4}$, so conditioning increases the fixed-face bound by at
+most this inverse factor. Including all four corners and eight sides
+therefore bounds the bad mass of a specified coupling by
+$512 g_K(2ne_1)$. Use this bound for each
+coupling separately in the KMS cancellation and Duhamel argument
+of Eqs.~\eqref{eq:B-full-coupling-drift}--\eqref{eq:B-Duhamel}.
+There are $12L^4$ complete couplings. The coherent part has zero
+commutator with the initialized syndrome blocks, and the argument
+holds with an arbitrary reference. This proves the physical
+bound. The decoded bound follows from $\DD\ED=\idlog$ and
+contractivity.
+\end{proof}
+
+\paragraph{A hot-side finite-size interval.}
+The same physical and decoded bounds hold on
+$0\le w_c-w\le cL^{-2}(\log L)^{-5}$ for a sufficiently small
+constant $c$. The folded-current lemma still applies. To bound its
+two-point function past $K_c$, let $\chi(K)=\sum_z g_K(z)$.
+For periodic distance $\|z\|_\infty\le L/16$, the wired critical
+box of radius $\lfloor L/4\rfloor$ containing the endpoints dominates
+the periodic correlation. The GHS inequality~\cite{GHS70} bounds
+its truncated part by the zero-field infinite-volume correlation.
+The infrared bound and the plus-boundary estimates at both points
+then give
+\[
+ g_{K_c}(z)\le C[(1+\|z\|_\infty)^{-2}+L^{-2}(\log L)^5].
+\]
+Farther points admit disjoint centered boxes of radius
+$\lfloor L/100\rfloor$ as in the preceding proof. Thus this bound holds
+for all $z$, and summing over the torus gives
+$\chi(K_c)\le CL^2(\log L)^5$ and $\|g_{K_c}\|_2^2\le C(\log L)^{10}$
+in counting measure.
+
+The zero-field four-spin inequality~\cite{Lebowitz74} bounds
+$\partial_Kg_K$ pointwise by the sum of the eight nearest-neighbor
+translates of the convolution $g_K*g_K$. Summation and Young's
+inequality give $\chi'\le8\chi^2$ and
+$(\|g_K\|_2)'\le8\chi\|g_K\|_2$. Integration on
+$0\le K-K_c\le c_1L^{-2}(\log L)^{-5}$ keeps both quantities
+within fixed multiples of their critical values. By Cauchy--Schwarz
+each translated convolution is at most $\|g_K\|_2^2$, so
+\[
+ g_K(2ne_1)\le g_{K_c}(2ne_1)+
+       8(K-K_c)\sup_{K_c\le u\le K}\|g_u\|_2^2
+ \le C L^{-2}(\log L)^5 .
+\]
+The map $K(w)$ has bounded derivative near $w_c$. Applying the
+same homology conditioning, face count and channel estimate proves
+the claimed physical-temperature window.

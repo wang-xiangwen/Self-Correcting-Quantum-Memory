@@ -1,0 +1,134 @@
+\section{The physical channel and readout of the 64 messages}
+\subsection{Legal factorization and the hot algebra}
+Work modulo scalar Pauli phases. The actual CSS quotient is
+\[
+ \begin{aligned}
+ \mathsf X&=\mathsf X_c\times\mathsf X_h,\\
+ \mathsf X_c&=C_2(\mathbb T_L^4)/\im\partial_3,\\
+ \mathsf X_h&=C_2(\mathbb T_L^{4,*})/\im\partial_3^*.
+ \end{aligned}
+\]
+In each factor the legal syndromes form the image of its boundary map $\partial_2$
+and the logical kernel has dimension six. Individual components may
+wind, provided their winding classes sum to zero. The CSS stabilizer relations separate,
+and every pair of legal sector syndromes occurs. All joint
+syndrome eigenspaces have dimension $m=64$, so
+\[
+ \begin{aligned}
+ \pi(s_c,s_h)&=\pi_c(s_c)\pi_h(s_h),\\
+ \pi_c(s)&=Z_c^{-1}e^{-w_X|s|},\\
+ \pi_h(s)&=Z_h^{-1}e^{-w_Z|s|},
+ \end{aligned}
+\]
+with each partition sum over the corresponding legal space.
+
+Choose conjugate primal and shifted-dual coordinate membranes.
+Each primal membrane meets its conjugate dual membrane in one
+physical face. Unpaired orientations have zero intersection. In the
+logical coordinates fixed by $V$, their actions satisfy $U_iW_j=(-1)^{\delta_{ij}}W_jU_i$, while the six $U_i$
+commute and the six $W_i$ commute. This intersection argument
+works at every integer $L$, not only odd sizes. A nontrivial
+product $U_a$ anticommutes with some $W_i$, so is nonscalar and
+has trace zero. Therefore
+\begin{equation}
+ \Pi_b=\frac1m\sum_{a\in\mathbb F_2^6}(-1)^{a\cdot b}U_a
+ \label{c06:eq:projectors}
+\end{equation}
+are orthogonal projectors summing to the identity, with trace
+one. The hot group is a rank-six isotropic subgroup of the
+12-dimensional symplectic logical space; it is maximal
+isotropic. Every closed hot history is pure $X$. Conversely,
+each hot coordinate membrane is a sequence of allowed positive-rate
+face moves at finite $w_Z$. The hot-history subgroup is exactly
+this group, not a proper subgroup. Its twirl is rank-one
+measure-and-prepare dephasing, not a replacer.
+
+The fixed R1-B section acts separately in the sectors:
+$D_{s_c,s_h}=X(F_h(s_h))Z(F_c(s_c))$ up to phase. A cold
+face residue depends only on $s_c$, and a hot residue only on
+$s_h$; cross-sector Pauli reordering contributes only a scalar
+phase. If a face sees $j$ occupied checks, its rates are
+\[
+ c_{c,j}=\frac\gamma{1+e^{w_X(4-2j)}},\qquad
+ c_{h,j}=\frac\gamma{1+e^{w_Z(4-2j)}}.
+\]
+Thus on the actual quotient, without asserting a tensor
+factorization of the physical Hilbert space,
+\begin{equation}
+ Q=Q_c\otimes I+I\otimes Q_h,\qquad
+ \mu_t=\mu_{c,t}\otimes\mu_{h,t}.
+ \label{c06:eq:product}
+\end{equation}
+Here $\mu_{\alpha,0}(s,\ell)=\pi_\alpha(s)\mathbf1_{\ell=0}$,
+$\mu_{\alpha,t}=\mu_{\alpha,0}e^{tQ_\alpha}$, and
+$\nu_\alpha(s,\ell)=\pi_\alpha(s)/m$ is reversible. Each
+syndrome marginal stays exactly $\pi_\alpha$. This is the actual
+initialized dynamics, not an auxiliary sampler.
+
+\subsection{Lifetime of the 64 prescribed messages}
+\label{c06:app:classical-exponent}
+
+Fix a cold sector with finite penalty $w_{\rm cold}>w_c$. Its logical
+shift $z\in\mathbb F_2^6$ carries the rank-one projector $\Pi_b$ of
+Eq.~\eqref{c06:eq:projectors} to $\Pi_{b+z}$. The complementary
+sector's logical membranes act on each message by a phase. Thus the
+64 output states are diagonal in a common physical basis, specified
+by the two syndromes and the shifted message coordinate $b+z$.
+Equation~\eqref{c06:eq:product} makes the final complementary
+syndrome independent of the cold syndrome $s$ and shift $z$.
+
+Under the uniform message prior, the largest average success
+probability of any terminal measurement is
+\begin{equation}
+ S_*(t)=\sum_s\max_z\mu_{c,t}(s,z).
+ \label{c06:eq:message-posterior}
+\end{equation}
+Indeed every POVM induces a classical decision on the common
+eigenbasis, and one attains this average by subtracting a most likely
+$z$ at the observed $s$. Fixing the tie order in shift coordinates
+gives the same success probability for every $b$. The worst-message
+success of any measurement is at most its uniform-prior average,
+so $S_*(t)$ is also the optimal worst-message success. The geometric
+decision uses the shift zero and has success
+$S_D(t)=\sum_s\mu_{c,t}(s,0)$.
+
+Take an auxiliary four-dimensional model with both penalties equal to
+$w_{\rm cold}$, the same proposal rate and R1-B filling order, and
+the equilibrium syndrome with zero initial logical label. The product
+law~\eqref{c06:eq:product} identifies its entire $(s,z)$ marginal
+with $\mu_{c,t}$ for every $t$. For either location of the cold
+sector we take its corresponding primal or shifted-dual marginal,
+with the original physical face order. This also applies when the
+complementary penalty equals $w_c$.
+
+Write $\kappa=2/\xi_4(w_{\rm cold})$. For $0<d_0<\kappa$ let
+$t_\pm=\gamma^{-1}\exp[(\kappa\pm d_0)L]$. The protection bound
+of Theorem~\ref{sr:thm:protection} gives
+$\sup_{0\le t\le t_-}\Pr(\ell_t\ne0)=o(1)$ in the auxiliary
+model, where $\ell_t$ includes both logical shifts. A cold error
+requires $\ell_t\ne0$. Thus $1-S_D(t)=o(1)$ throughout this prefix.
+
+For the late endpoint write $\nu(s_{\rm full},\ell)
+=\pi_{\rm aux}(s_{\rm full})/4096$ for the auxiliary reversible law.
+Set $H=(4096\,\mathbf1_{\ell=0}-1)/\sqrt{4095}$ and
+$F_L(t)=\langle H,e^{tQ}H\rangle_\nu$, with $Q$ here the auxiliary
+generator. Apply the source resolvent bound \eqref{relay:eq:source-bound}, from Lemmas~\ref{relay:lem:thomson}, \ref{relay:lem:scan} and \ref{relay:lem:density}. Returning to the R1-B coordinates costs at most \(4\sqrt{\bar p_L}\) in the correlation by \eqref{sr:eq:full-mismatch}. The spectral bound \(e^{-\lambda/\zeta}\le\zeta/(\lambda+\zeta)\) with \(\zeta=1/t_+\) then gives $F_L(t_+)\to0$. The density of the initialized law
+$\mu^{\rm aux}_0$ relative to $\nu$ is $1+\sqrt{4095}\,H$.
+Reversibility then gives the half-time identity
+\begin{equation}
+ \left\|\frac{\mu^{\rm aux}_{t_+/2}}{\nu}-1\right\|_{2,\nu}^2
+     =4095 F_L(t_+)=o(1).
+ \label{c06:eq:mixed-aux-collision}
+\end{equation}
+Cauchy--Schwarz followed by projection onto $(s,z)$ bounds
+$\|\mu_{c,t_+/2}-\pi_c\otimes{\rm Unif}(\mathbb F_2^6)\|_1$
+by the square root of the left-hand side.
+Equation~\eqref{c06:eq:message-posterior} now gives
+$S_*(t_+/2)\to1/64$. For fixed $0<\epsilon<63/64$ and sufficiently
+large $L$,
+\[
+ t_-\le T_{\rm cl}^{\rm geom}(L;\epsilon)
+ \le T_{\rm cl}^{\rm opt}(L;\epsilon)\le t_+/2 .
+\]
+Taking logarithms and then $d_0\downarrow0$ proves
+Corollary~\ref{mixed:cor:messages}.

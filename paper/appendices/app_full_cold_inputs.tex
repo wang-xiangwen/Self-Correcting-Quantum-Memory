@@ -1,0 +1,80 @@
+\section{Subcritical Ising estimates in deleted tori}
+\label{fc:app}
+
+Fix $w>w_c$, set $x=e^{-w}$ and $K=\operatorname{artanh}x<K_c$, and
+let $m=\tau_{\rm hom}(w)$ be the axial Ising mass from
+Theorem~\ref{sr:thm:rate}. The subcritical two-point decay theorem
+gives $m>0$~\cite[Theorem~2.1(3)]{DT16}. The ferromagnetic correlation inequalities bound the infinite-volume
+two-point function with free boundary conditions by its value with
+plus boundary conditions. Equation~\eqref{sr:eq:all-direction}
+then gives the bound $e^{-m\|y\|_\infty}$ for the free two-point
+function at displacement $y$.
+
+Write $d_\infty$ for the torus coordinate distance and $g_H$ for the
+zero-field Ising two-point function on a deleted-edge subgraph $H$ of
+$G_L$. In a coordinate box of radius $R<L/4$, condition the exterior
+spins to be all plus. The resulting fields $h_z$ are nonnegative,
+bounded by $8K$, and supported on the inner boundary. For a central
+vertex $u$, the Griffiths--Hurst--Sherman inequality~\cite{GHS70}
+makes $M_u(t)=\langle\sigma_u\rangle_{th}$ concave on $[0,1]$. The
+zero-field value is zero. By bond monotonicity and the infinite-volume
+bound,
+\begin{equation}
+ M_u(1)\le M_u'(0)=\sum_z h_zg_{H_{\rm box}}(u,z)
+             \le C_w(R+1)^3 e^{-mR}.
+ \label{fc:eq:plus-boundary}
+\end{equation}
+The last inequality counts the boundary vertices of the box. A vertex
+one step from its center has the same estimate with $R-1$ in the
+exponential. The box with its surviving edges embeds in $\mathbb Z^4$,
+so the comparison also holds for every deletion pattern.
+
+For $u,v$ with separation $d_\infty(u,v)$, take a box centered at $u$
+with $R=\lfloor d_\infty(u,v)/3\rfloor$ and condition all spins outside.
+Monotonicity sandwiches the conditional mean at $u$ between its
+all-minus and all-plus values. The vertex $v$ is outside the box for
+positive separation. Averaging against $\sigma_v$ and enlarging
+constants for short separations gives
+\begin{equation}
+ 0\le g_H(u,v)\le C_w e^{-c_w d_\infty(u,v)}.
+ \label{fc:eq:two-point}
+\end{equation}
+The constants are independent of $L$ and of the deletions.
+
+Suppose now that two zero-field deleted-edge tori have matching
+embedded neighborhoods of radius $R$ about a bond $uv$, including
+the edge deletion pattern. Use a common box one layer inside the
+matching region so that its incident boundary bonds also agree.
+In each graph couple the local marginal below the same all-plus
+law, by conditioning on the exterior and using ferromagnetic
+monotonicity. At each endpoint the local marginal has mean zero
+by global spin flip. Thus the probability of disagreement with
+the all-plus law at that endpoint is half the all-plus mean.
+The bond-spin product changes by at most two if an endpoint
+disagrees. Applying Eq.~\eqref{fc:eq:plus-boundary} and comparing
+both marginals to the common law gives
+\begin{equation}
+ |g_{H_1}(u,v)-g_{H_2}(u,v)|\le C_w e^{-c_wR}.
+ \label{fc:eq:bond-locality}
+\end{equation}
+The endpoints in the two graphs are identified by the matching
+neighborhoods. The same argument applies after any matched prefix of
+edge deletions that preserves those neighborhoods.
+
+The unrestricted even law on $H$ can be sampled by choosing an FK
+graph on $H$ and then a uniform element of its cycle space~\cite{GJ09}.
+Every occupied connection in the even graph is therefore an FK
+connection. Conditioning the even law to zero torus homology costs
+a density factor at most $16$ by Eq.~\eqref{sr:eq:normalizer}.
+Consequently the zero-homology law $\pi_{0,H}$ satisfies
+\begin{equation}
+ \pi_{0,H}\left(
+   \substack{\text{some occupied component has}\\
+      \text{$d_\infty$-diameter at least } h}
+ \right)\le 16 C_w L^8 e^{-c_w h}.
+ \label{fc:eq:component-tail}
+\end{equation}
+Indeed, sum Eq.~\eqref{fc:eq:two-point} over all pairs of vertices
+at distance at least $h$ and use Eq.~\eqref{sr:eq:spin-fk}. This
+argument is uniform over the deleted edges, including cuts around
+marked components.

@@ -1,0 +1,291 @@
+\section{Posterior collision and the operational source bridge}
+\label{source:app}
+
+\subsection{The initialized source and optimal readout}
+\label{source:sec}
+
+The logical-fiber gap of Sec.~\ref{sec:converse} bounds every mode in
+$\ker\Pi$. The specified encoder excites a particular source, whose
+spectral measure gives a more direct operational description. Fix a
+finite homogeneous penalty $w>0$ and the original canonical pair
+$\ED/\DD$. On the exact quotient of Proposition~\ref{prop:exact-lift}, put
+\begin{equation}
+ \begin{split}
+ d&=4096,\qquad \nu(s,\ell)=\pi_w(s)/d,\\
+ H(s,\ell)&=\frac{d\mathbf1_{\{\ell=0\}}-1}{\sqrt{d-1}}.
+ \end{split}
+ \label{source:eq:source}
+\end{equation}
+Here $d$ counts phase-free logical Pauli labels; the logical Hilbert
+space has dimension $64$. Let $\sigma_L$ be the probability spectral
+measure of $-Q$ on the unit vector $H$ in $L^2(\nu)$, and write
+\begin{equation}
+ F_L(t)=\langle H,e^{tQ}H\rangle_\nu
+       =\int_{[0,\infty)}e^{-\lambda t}\sigma_L(d\lambda).
+ \label{source:eq:Laplace}
+\end{equation}
+The measure retains every physical single-face coupling and its actual
+rate. A possible atom at zero is included.
+
+\begin{theorem}[Fixed and optimal readout from the initialized source]
+\label{source:thm:bridge}
+For every $L\ge5$, $t\ge0$, and the original complete capped KMS bath,
+let $q_{t,s}(\ell)=\mu_t(s,\ell)/\pi_w(s)$ be the conditional logical
+Pauli law in Proposition~\ref{prop:exact-lift}. Then
+\begin{equation}
+ \epsilon^{\rm opt}(t)
+ =2\left[1-\sum_s\pi_w(s)\max_\ell q_{t,s}(\ell)\right].
+ \label{source:eq:optimal-guess}
+\end{equation}
+The optimum is over every final CPTP decoder, including choices
+depending on $t$. Moreover, with $\crep=2(1-1/d)=4095/2048$,
+\begin{equation}
+ \begin{split}
+ \crep\bigl[1-\sqrt{F_L(2t)}\bigr]
+ &\le\epsilon^{\rm opt}(t)\le\epsilon_D(t),\\
+ \epsilon_D(t)&=\crep[1-F_L(t)].
+ \end{split}
+ \label{oscDE:eq:bridge}
+\end{equation}
+For $0<\varepsilon<\crep$, the initial-interval memory times obey
+\begin{equation}
+ \begin{split}
+ \Tmem{\DD}(L;\varepsilon)
+ &\le\Tmem{\rm opt}(L;\varepsilon)\\
+ &\le\tfrac12\Tmem{\DD}
+       (L;2\varepsilon-\varepsilon^2/\crep).
+ \end{split}
+ \label{oscDE:eq:time-bridge}
+\end{equation}
+All errors are unhalved diamond norms and include arbitrary references.
+No positive rate floor or irreducibility is needed; the times may be
+infinite. The allowed stabilizer-valued coherent part is retained.
+\end{theorem}
+
+The proof first expresses optimal recovery as a guess of the logical
+Pauli label from the final syndrome. It then bounds this guessing
+probability using the posterior collision probability. The changed tolerance
+on the right of Eq.~\eqref{oscDE:eq:time-bridge} is essential. These
+relations describe the source excited by the original thermal frame
+at each homogeneous penalty. Theorem~\ref{le:thm:exact-exponent} gives
+the common exponent at each fixed finite homogeneous $w>w_c$.
+
+Since $F_L$ is nonincreasing, Eq.~\eqref{oscDE:eq:bridge} also implies
+\begin{equation}
+ \begin{split}
+ \epsilon^{\rm opt}(t)\le\epsilon_D(t)
+ &\le2\epsilon^{\rm opt}(t)
+       -\frac{[\epsilon^{\rm opt}(t)]^2}{\crep}\\
+ &\le2\epsilon^{\rm opt}(t).
+ \end{split}
+ \label{source:eq:same-time-factor}
+\end{equation}
+Indeed the lower bound at $t$ gives the middle expression as an upper
+bound on $\epsilon_D(2t)$, which dominates $\epsilon_D(t)$.
+In particular vanishing-error sequences for the two readouts coincide.
+This elementary consequence does not remove the tolerance change when
+one inverts the error curve to define a lifetime.
+
+
+\subsection{Proof of the source and readout identities}
+
+\begin{proof}[Proof of Theorem~\ref{source:thm:bridge}]
+Use the exact quotient of Proposition~\ref{prop:exact-lift} with
+$G=\Ftwo^{12}$, $d=|G|=4096$, reversible measure
+$\nu(s,\ell)=\pi_w(s)/d$, and initial law
+$\mu_0(s,\ell)=\pi_w(s)\mathbf1_{\{\ell=0\}}$.
+All penalties are finite, so $\pi_w(s)>0$. The rates may vanish.
+Define
+\begin{equation}
+ h_0=d\mathbf1_{\{\ell=0\}}-1,\qquad h_t=e^{tQ}h_0.
+ \label{source:eq:density}
+\end{equation}
+Reversibility makes $1+h_t$ the density of $\mu_t$ relative to $\nu$.
+Since $Q\Pi=\Pi Q$ and $\Pi h_0=0$, each $h_t$ has zero mean in
+every logical fiber. Thus the syndrome marginal stays exactly
+$\pi_w$, and its conditional logical law is
+\begin{equation}
+ q_{t,s}(\ell)=\frac{1+h_t(s,\ell)}d.
+ \label{source:eq:posterior}
+\end{equation}
+The operator $-Q$ is nonnegative and self-adjoint in $L^2(\nu)$.
+The identity $\|h_0\|_{2,\nu}^2=d-1$ therefore makes $\sigma_L$
+in Eq.~\eqref{source:eq:Laplace} a probability measure on
+$[0,\infty)$. No assertion about its mass at zero is required.
+
+\paragraph{Fixed readout and posterior collision.}
+The zero fiber mean and the definition of $h_0$ give
+\begin{equation}
+ \begin{split}
+ (d-1)F_L(t)
+ &=\langle h_0,h_t\rangle_\nu
+   =\sum_s\pi_w(s)h_t(s,0),\\
+ \sum_s\pi_w(s)q_{t,s}(0)
+ &=\frac1d+\frac{d-1}{d}F_L(t).
+ \end{split}
+ \label{source:eq:fixed-source}
+\end{equation}
+After $\DD$, the channel is a logical Pauli mixture with label
+probabilities $p_t(\ell)=\sum_s\pi_w(s)q_{t,s}(\ell)$.
+For such a mixture its unhalved diamond distance from the identity is
+$2[1-p_t(0)]$. The triangle inequality gives this as an upper bound,
+while a normalized maximally entangled input gives the same lower
+bound because distinct logical Pauli Choi vectors are orthogonal.
+Equation~\eqref{source:eq:fixed-source} proves
+$\epsilon_D(t)=\crep[1-F_L(t)]$.
+
+Self-adjointness also gives the exact collision identity
+\begin{equation}
+ \begin{split}
+ \sum_s\pi_w(s)\sum_\ell
+       [q_{t,s}(\ell)-1/d]^2
+ &=\frac1d\|h_t\|_{2,\nu}^2\\
+ &=\frac{d-1}{d}F_L(2t).
+ \end{split}
+ \label{oscDE:eq:collision}
+\end{equation}
+Let $S_L(t)=\sum_s\pi_w(s)\max_\ell q_{t,s}(\ell)$.
+For a maximizing coordinate $i$, Cauchy--Schwarz against
+$e_i-d^{-1}\mathbf1$ gives
+\[
+ \max_\ell q_{t,s}(\ell)-1/d
+ \le\sqrt{(d-1)/d}\,
+       \|q_{t,s}-d^{-1}\mathbf1\|_2.
+\]
+Averaging and applying Cauchy--Schwarz with the probability weights
+$\pi_w$ once more, then using Eq.~\eqref{oscDE:eq:collision}, yields
+\begin{equation}
+ S_L(t)\le\frac1d+\frac{d-1}{d}\sqrt{F_L(2t)}.
+ \label{source:eq:guess-collision}
+\end{equation}
+Conversely, choosing label zero rather than maximizing gives
+\begin{equation}
+ S_L(t)\ge\frac1d+\frac{d-1}{d}F_L(t).
+ \label{source:eq:guess-fixed}
+\end{equation}
+
+\paragraph{Optimality against every final CPTP decoder.}
+Put $m=64$, so $d=m^2$. Choose logical Pauli representatives $P_\ell$
+and write $W_s=D_sV$ for the isometry onto the syndrome-$s$ block.
+The exact lift expresses the physical channel as
+\begin{equation}
+ \Phi_t(\rho)=\sum_s\pi_w(s)W_s
+       \left[\sum_\ell q_{t,s}(\ell)P_\ell\rho P_\ell^\dagger\right]
+       W_s^\dagger.
+ \label{source:eq:syndrome-Pauli-channel}
+\end{equation}
+For an arbitrary final CPTP map $\mathcal D$ on the physical system,
+define the CPTP map $\mathcal D_s(\rho)=\mathcal D(W_s\rho W_s^\dagger)$
+on the logical system, with Kraus operators $K_{s,j}$.
+The decoder acts on the physical system only and has no access to
+the reference. On the normalized maximally entangled logical/reference
+state $|\Phi_m\rangle$, its overlap after a Pauli label $\ell$ is
+\begin{equation}
+ a_{s,\ell}=\frac1{m^2}\sum_j
+       |\Tr(K_{s,j}P_\ell)|^2\ge0.
+ \label{source:eq:Kraus-Bell}
+\end{equation}
+The Paulis are an orthogonal Hilbert--Schmidt basis, and trace
+preservation gives $\sum_jK_{s,j}^\dagger K_{s,j}=I_m$.
+Consequently
+\begin{equation}
+ \sum_\ell a_{s,\ell}
+ =\frac1m\sum_j\Tr(K_{s,j}^\dagger K_{s,j})=1.
+ \label{source:eq:Kraus-normalization}
+\end{equation}
+The entanglement fidelity of $\mathcal D\Phi_t$ is thus at most
+\begin{equation}
+ \sum_s\pi_w(s)\sum_\ell q_{t,s}(\ell)a_{s,\ell}
+ \le\sum_s\pi_w(s)\max_\ell q_{t,s}(\ell)=S_L(t).
+ \label{source:eq:fidelity-guess}
+\end{equation}
+Measuring $|\Phi_m\rangle\langle\Phi_m|$ and its complement gives
+unhalved trace distance at least $2[1-S_L(t)]$ from the ideal output.
+The diamond error of every such decoder is therefore at least this
+quantity.
+
+To attain it, read the orthogonal syndrome blocks, undo $W_s$, and
+apply the inverse of any maximizer of $q_{t,s}$, resolving ties
+arbitrarily. This is a CPTP decoder. Its resulting channel is a
+Pauli mixture whose identity probability is $S_L(t)$. The same
+orthogonal-Choi calculation used for the fixed readout shows that
+its diamond error is exactly $2[1-S_L(t)]$.
+This proves Eq.~\eqref{source:eq:optimal-guess}, including arbitrary
+reference inputs and a decoder chosen separately at each time.
+Together with Eqs.~\eqref{source:eq:guess-collision} and
+\eqref{source:eq:guess-fixed}, it proves Eq.~\eqref{oscDE:eq:bridge}.
+
+\paragraph{The changed-tolerance time comparison.}
+If $\epsilon^{\rm opt}(t)\le\varepsilon<\crep$, the lower inequality
+in Eq.~\eqref{oscDE:eq:bridge} implies
+\[
+ F_L(2t)\ge(1-\varepsilon/\crep)^2.
+\]
+The fixed-readout identity then gives
+\begin{equation}
+ \epsilon_D(2t)\le
+       2\varepsilon-\varepsilon^2/\crep.
+ \label{source:eq:changed-tolerance}
+\end{equation}
+Thus every initial interval acceptable for optimal readout at tolerance
+$\varepsilon$ gives an interval twice as long acceptable for $\DD$
+at the displayed changed tolerance. Taking suprema of those intervals
+and using $\epsilon^{\rm opt}(t)\le\epsilon_D(t)$ proves
+Eq.~\eqref{oscDE:eq:time-bridge}, with the memory-time convention of
+Eq.~\eqref{eq:memory-time}. The Laplace representation also shows
+that $F_L$ is nonincreasing; no positive spectral gap is assumed.
+These are extended-time inequalities if an admissible interval is
+unbounded. In particular, if all rates vanish then $F_L(t)=1$, both
+errors are zero, and both memory times are infinite.
+\end{proof}
+
+\subsection{A local redraw test for a logical parity}
+\label{op:parity}
+Fix a nontrivial character $\chi:G\to\{-1,1\}$ on the phase-free
+logical Pauli labels, viewed as a unit vector $\chi(s,\ell)=\chi(\ell)$
+in $L^2(\nu)$. Write $A=-Q$ and $F_\chi(t)=\langle\chi,e^{-tA}\chi\rangle$.
+Logical translations commute with $Q$. Thus
+$e^{-tA}\chi(s,\ell)=\chi(\ell)b_t(s)$, where reversibility and
+translation invariance give $b_t(s)=\sum_\ell q_{t,s}(\ell)\chi(\ell)$.
+Indeed, evolving the initial density $d{\bf1}_{\ell=0}$ and summing
+its translates with signs $\chi$ produces $e^{-tA}\chi$.
+Consequently $\sum_s\pi_w(s)b_t(s)^2=F_\chi(2t)$.
+Given $s$, the largest posterior label probability is at most the
+larger parity-class mass, $(1+|b_t(s)|)/2$. Equation~\eqref{source:eq:optimal-guess}
+and Cauchy--Schwarz therefore give
+\begin{equation}
+ \epsilon^{\rm opt}(t)\ \ge\ 1-\sqrt{F_\chi(2t)} .
+ \label{op:guess}
+\end{equation}
+
+Let $P$ be conditional expectation given the exterior of a region
+and the orbit of its allowed face updates in the lifted state space.
+From equilibrium, draw a second configuration independently given
+this information. Write $p$ for the probability that the two parity
+values differ. Then $\|(I-P)\chi\|^2=2p$ by conditional variance.
+Suppose the native Dirichlet form satisfies, for every real $|f|\le1$,
+\[
+ \|(I-P)f\|^2\le\Theta\langle f,Af\rangle+\delta .
+\]
+Here $\Theta$ has units of physical time. For $t>0$ let
+$f=(I+tA)^{-1}\chi$. The Markov resolvent preserves the unit ball in
+supremum norm. The triangle inequality gives
+$\sqrt{2p}\le\|\chi-f\|+\sqrt{\Theta\langle f,Af\rangle}+\sqrt\delta$.
+By weighted Cauchy--Schwarz and the spectral theorem,
+\[
+ \|\chi-f\|^2+t\langle f,Af\rangle
+ =\langle\chi,tA(I+tA)^{-1}\chi\rangle\le1-F_\chi(t).
+\]
+With $V=(\sqrt{2p}-\sqrt\delta)_+^2$ this proves
+\begin{equation}
+ 1-F_\chi(t)\ \ge\ V\,\frac{t}{t+\Theta}.
+ \label{op:block-loss}
+\end{equation}
+For $0<\varepsilon<1$, set $z=2\varepsilon-\varepsilon^2$.
+If $V>z$, Eq.~\eqref{op:guess} yields
+$\Tmem{\rm opt}(L;\varepsilon)\le\Theta z/[2(V-z)]$.
+For a contractible box, two fillings of the same internal boundary
+differ by a homologically trivial closed surface. One may therefore
+label each orbit by a reference filling and redraw the interior
+syndrome in that orbit. The comparison and the disagreement
+probability must both be evaluated for the chosen region and parity.

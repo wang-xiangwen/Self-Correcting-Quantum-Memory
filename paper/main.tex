@@ -1,0 +1,67 @@
+\documentclass[aps,prx,reprint,onecolumn,11pt,a4paper,longbibliography,amsmath,amssymb]{revtex4-2}
+\usepackage[a4paper,hmargin=30mm,vmargin=27mm]{geometry}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.4em}
+\input{macros.tex}
+\usepackage{array,booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\raggedbottom
+\input{sections/frontmatter.tex}
+\input{sections/sec01_intro.tex}
+\input{sections/sec02_model.tex}
+\input{sections/sec00_main_results.tex}
+\input{sections/sec_mechanism.tex}
+\section{Exponential storage on the cold side}
+\label{core:sec:cold}
+\input{sections/sec_gibbs_stationary.tex}
+\input{sections/sec03_memory.tex}
+\input{sections/sec04_converse.tex}
+\input{sections/sec_exact_lifetime.tex}
+\input{sections/sec08_sharpness.tex}
+\input{sections/sec07_discussion.tex}
+\bibliography{refs}
+\clearpage
+\appendix
+\section*{Part I. The memory threshold}
+\input{appendices/appA_geometry.tex}
+\input{appendices/appB_ising.tex}
+\input{appendices/appC_converse.tex}
+\input{appendices/appI_fk_network.tex}
+\input{appendices/appJ_sharpness_bridge.tex}
+\input{appendices/appU_hot_killed_form.tex}
+\input{appendices/appV_arbitrary_qubit.tex}
+\section*{Part II. The exact lifetime exponent}
+\paragraph{Proof roadmap.}
+First, we identify the winding rate and bound the probability of
+a component with nonzero integer winding
+(Theorem~\ref{sr:thm:rate} and Eq.~\eqref{sr:eq:Nstar}).
+At each fixed $w>w_c$, subcritical Ising decay controls the effect of
+edge deletions in the double-cover comparison.
+For protection, the filling-field compatibility in
+Lemma~\ref{le:lem:compatibility} localizes sign changes, and
+Theorem~\ref{sr:thm:protection} bounds the probability of such a change.
+For the matching upper bound, Lemmas~\ref{relay:lem:tube}--\ref{relay:lem:good}
+construct a sequence of exchanges that transports a winding pair. Switching on the common
+edges of two cavity graphs controls the connectivity of their
+combined backgrounds.
+Lemmas~\ref{relay:lem:scan} and~\ref{relay:lem:density}
+realize the exchanges by physical face updates and bound the path congestion.
+The signed Thomson estimate (Lemma~\ref{relay:lem:thomson})
+then yields source decay, and Eq.~\eqref{oscDE:eq:bridge}
+converts that decay to both operational lifetimes.
+\input{appendices/app_source_readout.tex}
+\input{appendices/app_lifetime_filling.tex}
+\input{appendices/appT_static_rate_protection.tex}
+\input{appendices/app_exact_lifetime_relay.tex}
+\input{appendices/app_mixed_messages.tex}
+\input{appendices/app_cold_scales.tex}
+\input{appendices/app_full_cold_inputs.tex}
+\section*{Part III. Logical relaxation near the transition}
+\input{appendices/app_critical_tubes.tex}
+\input{appendices/app_kms_mixed.tex}
+\section*{Part IV. Cold storage for Gibbs-preserving dynamics}
+\input{appendices/app_gibbs_stationary.tex}
+\end{document}

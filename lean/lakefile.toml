@@ -1,0 +1,11 @@
+name = "paper_a"
+defaultTargets = ["PaperA"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PaperA"
+globs = ["PaperA", "PaperA.+"]

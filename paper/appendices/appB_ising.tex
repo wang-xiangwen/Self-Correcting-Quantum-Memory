@@ -1,0 +1,204 @@
+\section{Finite-torus Ising estimate and the memory bound}
+\label{app:ising}
+
+The Ising model is auxiliary: $x=e^{-w}=\tanh K$ and
+$p=2x/(1+x)=1-e^{-2K}$, so $w>\wc$ corresponds to $K<K_c$.
+Finite coefficients $w_e\ge w$ give $K_e\le K$.  The finite-set
+estimate below is applied on the periodic graph, including its seam edges.
+
+\subsection{A uniform finite-torus certificate}
+
+\begin{lemma}[Source paths and the finite-set criterion on the torus]
+\label{lem:finite-Ising}
+For a finite zero-field ferromagnetic Ising graph, set
+$x_e=\tanh K_e$.  Its two-point function satisfies
+\begin{equation}
+ \langle\sigma_u\sigma_v\rangle_G
+ \le\sum_{\substack{P:u\to v\\P\ \mathrm{simple}}}
+                         \prod_{e\in P}x_e,
+ \qquad u\ne v.
+ \label{eq:B-source-path-bound}
+\end{equation}
+On the degree-eight torus, if $K_e\le K$ and $z_I=7\tanh K<1$, then
+\begin{equation}
+ \sum_{v:d_T(u,v)\ge k}\langle\sigma_u\sigma_v\rangle
+ \le\frac87\frac{z_I^k}{1-z_I},\qquad k\ge1.
+ \label{eq:B-source-path-sum}
+\end{equation}
+For the nearest-neighbor model on $\mathbb Z^4$ with $K<K_c$, choose
+$S_I,R_I,\alpha_I$ as in Theorem~\ref{thm:ising-memory}.
+For $L\ge4R_I+4$ and all pointwise couplings $K_e\le K$,
+\begin{equation}
+ \begin{split}
+ \langle\sigma_u\sigma_v\rangle_{\Torus}
+ &\le\alpha_I^{\lfloor d_T(u,v)/R_I\rfloor}\\
+ &\le\alpha_I^{-1}e^{-\lambda_I d_T(u,v)},\qquad
+ \lambda_I=-\ln\alpha_I/R_I.
+ \end{split}
+ \label{eq:B-torus-correlation}
+\end{equation}
+The FK probability of reaching cyclic $\ell_\infty$-radius $k<L/2$
+from a root is at most
+$B_4(k)\alpha_I^{\lfloor k/R_I\rfloor}$.
+\end{lemma}
+
+\begin{proof}
+Expand each bond factor using
+$e^{K_e\sigma_u\sigma_v}=\cosh K_e(1+x_e\sigma_u\sigma_v)$.
+Summing over spins annihilates supports with odd-degree vertices,
+except for the two inserted sources in the numerator.  Thus
+\begin{equation}
+ \langle\sigma_u\sigma_v\rangle_G
+ =\frac{\displaystyle\sum_{\partial A=\{u,v\}}
+                       \prod_{e\in A}x_e}
+        {\displaystyle\sum_{\partial B=0}\prod_{e\in B}x_e}.
+ \label{eq:B-two-source-expansion}
+\end{equation}
+Every numerator support has a simple $u$--$v$ path, since the
+component containing one odd vertex must contain the other.  Select
+such a path deterministically.  For a fixed selected $P$, deleting
+its edges leaves an even set disjoint from $P$, which reconstructs
+the numerator support when $P$ is restored.  Its contribution is at
+most $\prod_{e\in P}x_e$ times the even partition function on
+$G\setminus E(P)$.  The latter is at most the full denominator,
+because its positive summands form a subset.  Summing over paths
+proves Eq.~\eqref{eq:B-source-path-bound}.  At most
+$8\cdot7^{j-1}$ simple paths of length $j$ start at a given torus root.
+Summing targets at distance at least $k$ and extending the finite path
+sum gives
+\begin{equation}
+ \sum_{j\ge k}8\cdot7^{j-1}(\tanh K)^j
+ =\frac87\frac{z_I^k}{1-z_I}.
+ \label{eq:B-geometric-source-sum}
+\end{equation}
+Wrapping paths are retained; no independence of paths is assumed.
+
+The sharpness input is equality of the finite-set threshold and $K_c$
+in Ref.~\cite[Theorem~2.1 and Sec.~2.1]{DT16}.  For each $K<K_c$ it
+supplies a finite set containing the origin whose free-boundary
+coefficient sum in Eq.~\eqref{eq:B-finite-certificate} is less than one.
+Restriction to the component of the origin preserves the contributing
+terms.  Since $K>0$, that finite component has a boundary and a
+positive coefficient sum.  Enlarge $R_I$ until
+$S_I\subset B_1(0,R_I-1)$.  Existence of this certificate does not
+yet compare finite periodic and infinite-volume correlations.
+
+For that transfer the finite-graph Simon--Lieb inequality is
+\begin{equation}
+ \begin{split}
+ \langle\sigma_u\sigma_v\rangle_G\le
+ \sum_{\substack{a\in S,\ b\notin S\\ab\in E(G)}}
+ &\langle\sigma_u\sigma_a\rangle_{G[S],\mathrm{free}}\,
+ \tanh K_{ab}\\[-1mm]
+ &\times\langle\sigma_b\sigma_v\rangle_G,
+ \quad u\in S,\ v\notin S.
+ \end{split}
+ \label{eq:B-finite-Simon}
+\end{equation}
+We use the finite backbone expansion underlying
+Ref.~\cite[Sec.~2.3 and the proof of Lemma~2.7]{DT16}.  Its positive
+weights sum to the endpoint correlation.  Concatenation factors a
+prefix weight and a suffix weight in the graph depleted of edges
+inspected by the prefix.  A backbone contained in a subgraph has
+weight no larger than its weight computed in that subgraph.
+
+Split each $u$--$v$ backbone at its first exit from $S$: a prefix
+inside $S$ from $u$ to $a$, a crossing edge $ab$, and a suffix from
+$b$ to $v$.  For fixed prefix and crossing, enlarge the compatible
+suffixes to all suffixes in the depleted graph.  Their total is a
+correlation there, at most $\langle\sigma_b\sigma_v\rangle_G$ by
+ferromagnetic edge monotonicity.  The crossing weight is at most its
+two-vertex value $\tanh K_{ab}$.  Compare each prefix to its weight in
+$G[S]$ and sum over all prefixes in that subgraph, obtaining
+$\langle\sigma_u\sigma_a\rangle_{G[S],\mathrm{free}}$.  The empty
+prefix at $a=u$ has weight one.  Summing exit edges proves
+Eq.~\eqref{eq:B-finite-Simon}.  The suffix bound is uniform in the
+inspected prefix; it does not assert independence.  All operations
+use a finite ordered edge set, so the graph may be the torus with
+every seam edge present.
+
+For $L\ge4R_I+4$, each translated $S_I$ and its incident edges embed
+without aliasing.  FK parameter monotonicity bounds the coefficient
+sum in Eq.~\eqref{eq:B-finite-Simon} by $\alpha_I$ on each translate,
+also when $K_e\le K$ are inhomogeneous.  Let $f_L(d)$ be the supremum
+of torus correlations for pairs at graph distance at least $d$, with
+value zero if no such pairs exist.  If $d\ge R_I$, the other endpoint
+is outside the translate, and each exit vertex lies within distance
+$R_I$ of the root.  Consequently
+\begin{equation}
+ f_L(d)\le\alpha_I f_L(d-R_I).
+ \label{eq:B-Simon-recursion}
+\end{equation}
+Iteration, with $f_L\le1$ below $R_I$, proves
+Eq.~\eqref{eq:B-torus-correlation}.  Only the finite certificate
+neighborhood was lifted; wrapping connections remain in the recursion.
+
+Finally, independently coloring each FK cluster by a fair spin gives
+\begin{equation}
+ \phi(u\leftrightarrow v)=\langle\sigma_u\sigma_v\rangle_G.
+ \label{eq:B-spin-bond}
+\end{equation}
+The conditional spin product is the connectivity indicator, and summing
+over bonds gives the zero-field Ising spin law since $p_e=1-e^{-2K_e}$.
+A path reaching cyclic sup-radius $k<L/2$ has a first hit on its
+shell.  There are at most $B_4(k)$ possible hit vertices, each at graph
+distance at least $k$.  Equations~\eqref{eq:B-spin-bond} and
+\eqref{eq:B-torus-correlation} give the final shell estimate.
+\end{proof}
+
+\subsection{Proof of the ordered-phase memory theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ising-memory}]
+Use $G_{\tau_A}$ from Lemma~\ref{lem:projection-safety}.
+Its cutoff satisfies $2\tau_A+1<L/2$.  A component outside this good
+set has projection extent at least $k_A=\tau_A+1<L/2$.  Its containing
+FK cluster has vertices at cyclic coordinate distance $k_A$, so a
+connecting path first hits the cyclic sup-shell about a suitable root.
+Lemma~\ref{lem:finite-Ising} and a union over $L^4$ roots bound the
+one-sector open-graph probability by
+$L^4B_4(k_A)\alpha_I^{\lfloor k_A/R_I\rfloor}$.
+
+Lemma~\ref{lem:FK-homology} bounds the one-sector homology-conditioning
+loss by $16$; the two sectors add their bad-event probabilities.  Thus
+\begin{equation}
+ \pi_{\wvec}(G_{\tau_A}^c)
+ \le32L^4B_4(k_A)\alpha_I^{\lfloor k_A/R_I\rfloor}.
+ \label{eq:B-sharp-static-tail}
+\end{equation}
+A cap at one may be added.  Proposition~\ref{prop:thermal-interface}
+multiplies this tail by $24\gamma_0tL^4$, proving
+Eq.~\eqref{eq:B-finite-memory} since $24\cdot32=768$.
+We apply the homology normalization within each sector before adding the
+two tail probabilities.
+
+To obtain the stated $L^8$ envelope, retain the shell polynomial and use
+\begin{equation}
+ B_4(k)\le80k^3,\qquad
+ \alpha_I^{\lfloor k/R_I\rfloor}\le
+ \alpha_I^{-1}e^{-\lambda_I k}.
+ \label{eq:B-shell-enclosure}
+\end{equation}
+The maximum of $u^3e^{-\lambda_Iu/2}$ for $u\ge0$ occurs at
+$u=6/\lambda_I$ and equals $(6/(e\lambda_I))^3$.
+Since $k_A\ge L/4-1/2$,
+\begin{equation}
+ \begin{split}
+ B_4(k_A)\alpha_I^{\lfloor k_A/R_I\rfloor}
+ \le{}&80\alpha_I^{-1}
+       \left(\frac6{e\lambda_I}\right)^3\\
+ &\times e^{\lambda_I/4}e^{-\lambda_I L/8}.
+ \end{split}
+ \label{eq:B-absorbed-shell}
+\end{equation}
+Multiplication by $768$ gives Eq.~\eqref{eq:B-sharp-constants}.
+Half of the exponential rate has been spent to absorb the cubic
+shell factor; it was not dropped.
+
+Every inhomogeneous comparison used $K_e\le K$ in the auxiliary
+FK/Ising law, without assuming monotonicity of the constrained
+physical syndrome law.  The bath and arbitrary reference enter
+through the unchanged quantum interface.  These facts prove the
+uniformity in coefficients and capped baths and the absence of a
+rate-floor premise. The sharpness input supplies no certificate at
+$K=K_c$.
+\end{proof}

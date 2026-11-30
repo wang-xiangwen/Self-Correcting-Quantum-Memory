@@ -1,0 +1,447 @@
+\section{Exact lift and logical-fiber converses}
+\label{app:converse}
+
+\subsection{The physical channel and its logical fiber}
+
+\begin{proposition}[Exact lift and operational norm]
+\label{prop:exact-lift}
+Take individually finite coefficients, the fixed correction $D_s$
+and encoder $\ED$, and the complete frequency-aggregated single-face
+$X/Z$ generator of Sec.~\ref{sec:setup}. The rates need only be
+finite, nonnegative and KMS for this exact representation.
+
+Ignoring Pauli phases, let $\mathsf X=\Ftwo^{2n}/\Stab$, with
+$\Stab$ identified with its binary stabilizer subspace. The fixed
+correction identifies $x\in\mathsf X$ with $(s,\ell)$, where
+$s\in\Synd$ and $\ell\in\Ftwo^{12}$ is a logical Pauli label. For a
+representative $P_x$, define
+\begin{equation}
+ \mathcal C_x(\sigma)=P_xV\sigma V^\dagger P_x^\dagger.
+ \label{eq:B-lift-block}
+\end{equation}
+The induced classical generator is
+\begin{equation}
+ (Qf)(x)=\sum_a r_a(\omega_a(s(x)))
+                   [f(x+a)-f(x)].
+ \label{eq:B-lift-generator}
+\end{equation}
+Its initial and reversible stationary laws are
+\begin{equation}
+ \begin{split}
+ \mu_0(s,\ell)&=\pi_{\wvec}(s)\mathbf1_{\{\ell=0\}},
+ \qquad\mu_t=\mu_0e^{tQ},\\
+ \nu(s,\ell)&=\pi_{\wvec}(s)/4096.
+ \end{split}
+ \label{eq:B-lift-laws}
+\end{equation}
+Writing $\Phi_t=e^{t\Lind}\ED$ and
+$\Replacer{\rho}(\sigma)=\rhow\Tr\sigma$, one has
+\begin{equation}
+ \begin{split}
+ \Phi_t&=\sum_x\mu_t(x)\mathcal C_x,\qquad
+ \Replacer{\rho}=\sum_x\nu(x)\mathcal C_x,\\
+ \deltamix{t}&:=\normdiamond{\Phi_t-\Replacer{\rho}}
+              =\normone{\mu_t-\nu}.
+ \end{split}
+ \label{eq:B-exact-diamond}
+\end{equation}
+The logical average
+\begin{equation}
+ (\Pi f)(s)=\frac1{4096}\sum_{\ell\in\Ftwo^{12}}f(s,\ell)
+ \label{eq:B-fiber-average}
+\end{equation}
+commutes with $Q$. On the invariant subspace
+$\Hperp=\ker\Pi$, the initial centered density satisfies
+\begin{equation}
+ h_0=4096\mathbf1_{\{\ell=0\}}-1,
+ \qquad\|h_0\|_{2,\nu}^2=4095.
+ \label{eq:B-warm-fiber}
+\end{equation}
+Consequently a Poincar\'e bound $\lperp>0$ on this subspace gives
+\begin{equation}
+ \deltamix{t}\le\min\{2,\sqrt{4095}e^{-\lperp t}\}.
+ \label{eq:B-fiber-decay}
+\end{equation}
+All channel identities and norms include arbitrary references.
+\end{proposition}
+
+The physical logical Hilbert-space dimension is $64$; $4096$ counts
+its phase-free Pauli labels. Orthogonality of the syndrome/logical
+Choi vectors proves the norm equality in
+Eq.~\eqref{eq:B-exact-diamond}. The proof in
+Sec.~\ref{conv:sub:exact-span} includes coincident and zero frequencies.
+The underlying classical-representation principle is due to
+Ref.~\cite[Secs.~4.2--4.3, Propositions~4.6 and~4.13]{DOA26}; the
+quotient and norm identity specify the present physical interface.
+
+\begin{proposition}[Converse against every final decoder]
+\label{prop:all-decoder}
+For every CPTP final decoder $\mathcal D$,
+\begin{equation}
+ \begin{split}
+ \normdiamond{\mathcal D\Phi_t-\idlog}
+ &\ge\crep-\deltamix{t},\\
+ \crep&=2(1-1/4096).
+ \end{split}
+ \label{eq:B-all-decoder}
+\end{equation}
+If $\lperp>0$ is a valid gap on $\Hperp$, then
+\begin{equation}
+ \Tmem{\mathrm{opt}}(L;\varepsilon)
+ \le\frac1{\lperp}
+       \ln\frac{\sqrt{4095}}{\crep-\varepsilon},
+ \quad0<\varepsilon<\crep.
+ \label{eq:B-gap-time}
+\end{equation}
+The decoder may depend on $t$. No rate floor is needed for the
+comparison itself, and no monotonicity of the fixed-$\DD$ error is
+assumed.
+\end{proposition}
+
+Indeed, decoding a replacer leaves a replacer. On a maximally
+entangled logical/reference state its output overlap with that
+state is $1/4096$. Contractivity and the triangle inequality give
+Eq.~\eqref{eq:B-all-decoder}; the initial-interval convention then
+gives Eq.~\eqref{eq:B-gap-time}. See
+Sec.~\ref{conv:sub:all-decoder} for the full argument.
+
+
+\subsection{The invariant channel span and its exact norm}
+\label{conv:sub:exact-span}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact-lift}]
+Let $\mathsf G=\Ftwo^{2n}$ be the phase-free Pauli group, and identify
+$\Stab$ with its binary stabilizer subspace.  Its rank is $n-6$.
+A representative $P_x$ of $x\in\mathsf X=\mathsf G/\Stab$ defines
+$\mathcal C_x$ in Eq.~\eqref{eq:B-lift-block}: multiplying it by a
+stabilizer changes the isometry on the code by at most a phase and
+therefore changes neither the channel nor its reference extension.
+The syndrome map on $\mathsf X$ has $\Ftwo^{12}$ as its kernel.
+The fixed correction $D_s$ selects the origin of each fiber, so that
+$\mathsf X$ is labeled by $(s,\ell)$ without discarding any logical
+Pauli classes.  Its cardinality is $2^{n+6}$.
+
+For each physical coupling $a$, let $S_a$ be its single-face Pauli.
+On the entire syndrome block containing $\mathcal C_x(\sigma)$ the
+energy drop is one definite value $\omega_a(s(x))$.
+The aggregated jump at that frequency acts as $S_a$ on this block,
+and its $A^\dagger A$ acts as the identity.  All other frequency
+projectors vanish on that input.  Thus the complete coupling satisfies
+\begin{equation}
+ \mathcal L_a\mathcal C_x
+ =r_a(\omega_a(s(x)))
+       (\mathcal C_{x+a}-\mathcal C_x).
+ \label{eq:B-exact-block-action}
+\end{equation}
+This calculation holds on arbitrary logical matrices, not just
+positive inputs.  Both $H_{\wvec}$ and its allowed stabilizer-valued
+coherent addition are scalar on a full syndrome block, so their
+commutators vanish there.  Summing Eq.~\eqref{eq:B-exact-block-action}
+proves invariance of the entire channel span under the full
+Lindbladian.  Exponentiation in this finite-dimensional span gives
+$\Phi_t=\sum_x\mu_t(x)\mathcal C_x$ with $Q$ and $\mu_0$ as stated.
+Coincident frequencies, including zero, require no change: only their
+aggregated input projector was used.
+
+Write $E(x)=\sum_iw_i s_i(x)$.  If $y=x+a$ and
+$\omega=E(x)-E(y)$, then
+\begin{equation}
+ \frac{\nu(y)}{\nu(x)}=e^{\omega},\qquad
+ \nu(x)r_a(\omega)=\nu(y)r_a(-\omega).
+ \label{eq:B-quotient-detailed-balance}
+\end{equation}
+The second equality is KMS, and proves reversibility for the
+\emph{normalized}, homology-constrained law
+$\nu(s,\ell)=\pi_{\wvec}(s)/4096$.
+Finite coefficients make this measure positive even when some rates
+are zero.  Irreducibility is not required for the exact representation.
+
+Uniform averaging over all $4096$ logical Pauli conjugations sends a
+logical input $\sigma$ to $I_{64}\Tr\sigma/64$.
+In each syndrome block this is its normalized projector, because that
+block has dimension $64$.  Averaging also over $\pi_{\wvec}$ therefore
+gives $\sum_x\nu(x)\mathcal C_x=\Replacer{\rho}$ with the original
+full Gibbs state.  In particular, the construction has not selected
+only the individually contractible syndrome components.
+
+To prove the norm identity, let $|\Phi_{64}\rangle$ be the normalized
+maximally entangled logical/reference vector and set
+\begin{equation}
+ |\Psi_x\rangle=(P_xV\otimes I_{64})|\Phi_{64}\rangle.
+ \label{eq:B-Choi-vectors}
+\end{equation}
+Their inner products are
+\begin{equation}
+ \langle\Psi_x|\Psi_y\rangle
+ =\frac1{64}\Tr(V^\dagger P_x^\dagger P_yV).
+ \label{eq:B-Choi-Gram}
+\end{equation}
+Different syndromes lie in orthogonal stabilizer eigenspaces.  Within
+one syndrome, different quotient classes differ on the code by a
+nonidentity logical Pauli, of trace zero.  Consequently these vectors
+are orthonormal.  They number $2^{n+6}$, the dimension of the physical
+system tensored with the $64$-dimensional reference.
+For any signed real coefficients $b_x$, channel normalization and the
+triangle inequality give
+\begin{equation}
+ \left\|\sum_xb_x\mathcal C_x\right\|_\diamond
+ \le\sum_x|b_x|.
+ \label{eq:B-Choi-upper}
+\end{equation}
+The input $|\Phi_{64}\rangle\langle\Phi_{64}|$ produces the diagonal
+operator $\sum_xb_x|\Psi_x\rangle\langle\Psi_x|$, whose trace norm
+is exactly $\sum_x|b_x|$.  It attains the upper bound.
+Taking $b_x=\mu_t(x)-\nu(x)$ proves
+Eq.~\eqref{eq:B-exact-diamond} with the unhalved convention.
+
+Logical translation leaves the syndrome and every rate unchanged and
+commutes with addition of a coupling label.  Hence each logical
+translation commutes with $Q$, as does their average $\Pi$.
+The subspace $\Hperp=\ker\Pi$ is invariant.  Reversibility implies that
+the evolving density relative to $\nu$ is $e^{tQ}(\mu_0/\nu)$.
+Its initial centered value is
+$h_0=4096\mathbf1_{\{\ell=0\}}-1$, whose mean in every fiber is zero.
+A direct average over that fiber gives
+\begin{equation}
+ \|h_0\|_{2,\nu}^2
+ =\frac{4095^2+4095}{4096}=4095.
+ \label{eq:B-fiber-variance-proof}
+\end{equation}
+If the Dirichlet form obeys
+$\mathcal E_Q(f,f)\ge\lperp\|f\|_{2,\nu}^2$ on $\Hperp$, then
+\begin{equation}
+ \frac{d}{dt}\|e^{tQ}h_0\|_{2,\nu}^2
+ =-2\mathcal E_Q(e^{tQ}h_0,e^{tQ}h_0)
+ \le-2\lperp\|e^{tQ}h_0\|_{2,\nu}^2.
+ \label{eq:B-fiber-L2-decay}
+\end{equation}
+Cauchy--Schwarz with respect to the probability measure $\nu$ gives
+$\|\mu_t-\nu\|_1\le\|e^{tQ}h_0\|_{2,\nu}$.
+Integrating the differential inequality and adding the universal
+channel-distance cap $2$ proves Eq.~\eqref{eq:B-fiber-decay}.
+Only the logical fiber has been given a relaxation estimate; no factor
+$1/\pi_{\wvec}(0)$ and no syndrome mixing premise enter.
+\end{proof}
+
+The invariant-span argument is an instance of the classical
+representation/intertwining principle in
+Ref.~\cite[Secs.~4.2--4.3, Propositions~4.6 and~4.13]{DOA26}.
+The quotient, the thermal initial law and the orthogonal Choi basis
+specify the adapter needed for the operational identity above.
+
+\subsection{Why every final recovery loses the same information}
+\label{conv:sub:all-decoder}
+
+\begin{proof}[Proof of Proposition~\ref{prop:all-decoder}]
+For any CPTP final decoder $\mathcal D$, put
+$\tau=\mathcal D(\rhow)$.  Then
+$\mathcal D\Replacer{\rho}=\Replacer{\tau}$.
+On the normalized maximally entangled input, this channel produces
+$\tau\otimes I_{64}/64$, and
+\begin{equation}
+ \langle\Phi_{64}|\tau\otimes I_{64}/64|\Phi_{64}\rangle
+ =\frac{\Tr\tau}{64^2}=\frac1{4096}.
+ \label{eq:B-replacer-overlap}
+\end{equation}
+The two-outcome measurement consisting of
+$|\Phi_{64}\rangle\langle\Phi_{64}|$ and its complement has output
+$\ell_1$-distance $2(1-1/4096)$ from the ideal output.
+Measurement contractivity therefore gives
+$\|\Replacer{\tau}-\idlog\|_\diamond\ge\crep$.
+This is a uniform lower bound; it need not be an equality for every
+$\tau$.  Contractivity of $\mathcal D$ and the triangle inequality now
+imply
+\begin{equation}
+ \begin{split}
+ \|\mathcal D\Phi_t-\idlog\|_\diamond
+ &\ge \|\Replacer{\tau}-\idlog\|_\diamond
+       -\|\mathcal D(\Phi_t-\Replacer{\rho})\|_\diamond\\
+ &\ge\crep-\deltamix{t}.
+ \end{split}
+ \label{eq:B-replacer-triangle}
+\end{equation}
+A negative right-hand side is simply vacuous.
+The bound holds for every final CPTP map, including a non-Pauli,
+non-geometric map chosen separately at each time, so it also holds for
+the infimum defining the optimal error.
+
+If $0<\varepsilon<\crep$, every time strictly larger than
+\begin{equation}
+ t_* = \lperp^{-1}
+         \ln\frac{\sqrt{4095}}{\crep-\varepsilon}
+ \label{eq:B-upper-endpoint-proof}
+\end{equation}
+makes $\sqrt{4095}e^{-\lperp t}<\crep-\varepsilon$.
+Equations~\eqref{eq:B-fiber-decay} and
+\eqref{eq:B-replacer-triangle} then force every decoder's error to be
+strictly larger than $\varepsilon$.
+No acceptable initial interval can extend beyond all such times;
+taking their infimum gives $\Tmem{\mathrm{opt}}\le t_*$.
+This endpoint argument needs neither a monotone fixed-decoder error
+nor a decoder attaining the infimum at every time.
+\end{proof}
+
+\subsection{Translated face words and exact Gibbs ratios}
+
+\begin{lemma}[Logical-fiber comparison by physical face words]
+\label{lem:fiber-paths}
+Consider the lifted chain of Proposition~\ref{prop:exact-lift}, with
+all realized coupling rates at least $g>0$.
+Suppose twelve independent logical translations $b_j$ admit fixed
+words in actual single-face coupling labels, each of length at most
+$\ell_{\rm path}$.  Across these twelve words, any coupling label
+occurs at most $M_{\rm path}$ times.
+For every initial quotient state $x$ and every word prefix $U$,
+assume
+\begin{equation}
+ E(x+U)-E(x)\le\Delta_{\rm path}.
+ \label{eq:B-uniform-prefix-hypothesis}
+\end{equation}
+Then every $f\in\Hperp$ satisfies
+\begin{equation}
+ \mathcal E_Q(f,f)\ge
+ \frac{2g}{\ell_{\rm path}M_{\rm path}}
+       e^{-\Delta_{\rm path}}\|f\|_{2,\nu}^2,
+ \label{eq:B-fiber-comparison}
+\end{equation}
+where
+\begin{equation}
+ \mathcal E_Q(f,f)=\frac12\sum_{x,a}\nu(x)r_a(\omega_a(s(x)))
+                                      |f(x+a)-f(x)|^2.
+ \label{eq:B-actual-form}
+\end{equation}
+This is a bound on the invariant logical-fiber subspace, not an
+unrestricted full-chain gap.
+\end{lemma}
+
+\begin{proof}
+Let $U_{j,0}=0,\ldots,U_{j,l_j}=b_j$ be the prefixes, with
+$a_{j,i}=U_{j,i}-U_{j,i-1}$ an actual coupling label.
+Introduce the reference form
+\begin{equation}
+ \mathcal E_R(f,f)=\frac12\sum_{x,j}\nu(x)
+                                      |f(x+b_j)-f(x)|^2.
+ \label{eq:B-reference-form}
+\end{equation}
+For each word, telescoping and Cauchy--Schwarz give
+\begin{equation}
+ |f(x+b_j)-f(x)|^2
+ \le\ell_{\rm path}\sum_{i=1}^{l_j}
+       |f(x+U_{j,i})-f(x+U_{j,i-1})|^2.
+ \label{eq:B-word-telescoping}
+\end{equation}
+In the term indexed by $(j,i)$, change variables to
+$y=x+U_{j,i-1}$.  Translation is a bijection of the exact quotient
+$\mathsf X$, and the Gibbs ratio is
+\begin{equation}
+ \frac{\nu(x)}{\nu(y)}=e^{E(y)-E(x)}
+ \le e^{\Delta_{\rm path}}.
+ \label{eq:B-translated-Gibbs-ratio}
+\end{equation}
+Thus the weighted sum of its squared increments is bounded by
+$e^{\Delta_{\rm path}}\sum_y\nu(y)|f(y+a_{j,i})-f(y)|^2$.
+Now count occurrences of each actual coupling label across the words.
+The hypothesis gives at most $M_{\rm path}$; it does not count only
+distinct endpoints or erase repeated steps.  Finally use the physical
+floor $r_a\ge g$ to obtain
+\begin{equation}
+ \mathcal E_R(f,f)\le
+ \frac{\ell_{\rm path}M_{\rm path}e^{\Delta_{\rm path}}}{g}
+                                      \mathcal E_Q(f,f).
+ \label{eq:B-form-comparison-proof}
+\end{equation}
+The factor $1/2$ is present in both forms and cancels in this
+comparison.
+
+Within a fixed syndrome fiber, $R=\sum_{j=1}^{12}(T_{b_j}-I)$ is the
+unit-rate hypercube generator on $\Ftwo^{12}$, since the $b_j$ are
+independent.  Its characters are eigenfunctions: a character with
+$r$ active coordinates has eigenvalue $-2r$.
+Consequently its gap on zero-mean functions is $2$.
+The definition of $\Hperp$ imposes that zero-mean condition separately
+in every fiber; averaging with $\pi_{\wvec}(s)$ gives
+$\mathcal E_R(f,f)\ge2\|f\|_{2,\nu}^2$.
+Combine this with Eq.~\eqref{eq:B-form-comparison-proof} to prove
+Eq.~\eqref{eq:B-fiber-comparison}.
+\end{proof}
+
+\subsection{Coordinate membranes on the periodic lattice}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper-scale}]
+Choose the six coordinate $Z$ membranes on primal $L\times L$
+coordinate sheets and six dual $X$ membranes representing the
+conjugate logical generators.  The primal--dual intersection pairing
+is one for conjugate pairs and zero for the other pairs; these twelve
+translations generate the binary logical Pauli space independently.
+For each sheet choose a cyclic cut, order its rows, and insert every
+face of one row before beginning the next.  Its word has length
+$L^2$.
+
+Every prefix has boundary at most $2L+2$ in its sector.  Indeed, a
+nonempty nonfull strip of complete rows has two boundary cycles,
+each of length $L$.  Adding a partial adjacent row replaces the
+shared boundary segment by an equally long segment and introduces
+at most two end edges.  Before the first row wraps, $r$ consecutive
+faces have perimeter $2r+2$; upon wrapping this becomes $2L$.
+In the last row, cancellation with the opposite side of the remaining
+strip only decreases the bound.  The final complete sheet has empty
+boundary.  These cases cover every prefix, including moves crossing
+the chosen cut and all ordinary cubical sizes $L\ge5$.
+The dual construction has the same boundary count by the fixed
+primal--dual cell correspondence.
+
+For a given Pauli type the six words occupy six distinct physical
+face orientations.  A word uses each of its faces once.  An $X$ and
+a $Z$ coupling on the same physical face are different labels.
+Therefore the maximum label occurrence across all twelve words is
+exactly $M_{\rm path}=1$.  No multiplicity from all possible logical
+classes is inserted: the comparison form uses these twelve generators.
+Completed words are syndrome free, so even a concatenation representing
+another logical class would not add its completed words' boundaries
+to the next prefix.
+
+For any actual joint syndrome $s$, let $\eta$ be the syndrome of a
+word prefix.  The homogeneous energy difference is exactly
+\begin{equation}
+ E(s+\eta)-E(s)
+ =w\bigl(|\eta|-2|s\cap\eta|\bigr)
+ \le w(2L+2).
+ \label{eq:B-membrane-background}
+\end{equation}
+This is uniform over the background, including winding components
+with compensating total homology.  No good-set assumption, suppression
+of a transition class or conditional reset has been imposed.
+Lemma~\ref{lem:fiber-paths}, with
+$\ell_{\rm path}=L^2$, $M_{\rm path}=1$ and
+$\Delta_{\rm path}=2w(L+1)$, proves
+Eq.~\eqref{eq:B-membrane-gap}.
+The exact operational norm and the all-decoder comparison then give
+Eqs.~\eqref{eq:B-upper-mixing} and~\eqref{eq:B-upper-time}.
+The dependence on the actual floor is retained in each step; for the
+heat bath, the smallest realized rate is
+$\gamma/(1+e^{4w})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two-sided}]
+Specialize Theorem~\ref{thm:ising-memory} to the fixed homogeneous
+$w>\wc$.  Throughout the initial interval
+\begin{equation}
+ 0\le t\le\frac{\varepsilon e^{c(w)L}}
+                     {C(w)\gamma_0L^8},
+ \label{eq:B-two-sided-lower-proof}
+\end{equation}
+its fixed-decoder error is at most $\varepsilon$.
+The optimal error can be no larger than that of the admissible map
+$\DD$, so the same interval is available with optimal final recovery.
+Theorem~\ref{thm:upper-scale} bounds the latter interval from above
+under the stated rate floor.  These are precisely the three
+inequalities in Eq.~\eqref{eq:B-two-sided}.
+
+After taking logarithms, the lower bound is $c(w)L-8\ln L$ and the upper
+bound is $2wL+2\ln L$, up to additive constants at fixed
+$w,\varepsilon,g,\gamma_0$. Thus the log lifetime for either readout lies
+between positive multiples of $L$ for all sufficiently large $L$.
+Both lifetimes grow as $\exp(\Theta(L))$. Determining their exponential
+rates requires the sharper comparison in Part II. The lower bound used
+here assumes $w>\wc$, leaving the critical case open in this argument.
+\end{proof}
