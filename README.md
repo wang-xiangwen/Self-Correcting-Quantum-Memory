@@ -2,7 +2,7 @@
 
 **Xiangwen Wang** · Technical University of Munich · Manuscript dated 28 November 2026
 
-[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Numerical replay](code/replay.py) · [Lean proofs](lean/PaperA)
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Numerical replay](code/replay.py) · [Lean proofs](lean/PaperA) · [Zenodo archive (v1.0.0)](https://doi.org/10.5281/zenodo.24667536)
 
 For six logical qubits in the prescribed Gibbs encoding, the memory threshold coincides with the thermodynamic transition for complete single-face KMS rates with a size-independent positive floor and finite cap. At fixed finite homogeneous cold penalty and fixed admissible error tolerance, the log lifetime divided by the linear size tends to $2/\xi$ for both the prescribed and optimal final readouts. Here $\xi$ is the axial correlation length of the dual Ising model. [Theorems III.1 and III.2](paper/sections/sec00_main_results.tex)
 
@@ -72,6 +72,8 @@ From the repository root, `python code/replay.py --check-release` checks the dis
 
 ## Citation and reuse
 
-For the theoretical results, cite Xiangwen Wang, *A sharp quantum memory threshold and the exact cold-phase lifetime exponent of the four-dimensional toric code*, manuscript dated 28 November 2026. For the numerical records or software, cite the version you used and include its Zenodo version DOI when available. [Citation metadata](CITATION.cff)
+For the theoretical results, cite Xiangwen Wang, *A sharp quantum memory threshold and the exact cold-phase lifetime exponent of the four-dimensional toric code*, manuscript dated 28 November 2026. The manuscript, code, numerical records and Lean sources were archived together on 30 November 2026 as v1.0.0. To identify the exact materials used, cite the version DOI. [10.5281/zenodo.24667536](https://doi.org/10.5281/zenodo.24667536) · [Citation metadata](CITATION.cff)
+
+For a reference to this project across all versions, use [10.5281/zenodo.24667535](https://doi.org/10.5281/zenodo.24667535).
 
 The manuscript, original figures, and numerical records are available under CC BY 4.0. The author's Python, C, and Lean sources, including the figure scripts, are available under MIT. The same division applies inside the native replay archive. [License terms and scope](LICENSE.md)
