@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "A sharp quantum memory threshold and the exact cold-phase lifetime exponent of the four-dimensional toric code"
+authors:
+  - family-names: Wang
+    given-names: Xiangwen
+    affiliation: Technical University of Munich
+version: "1.0.0"
+repository-code: "https://github.com/wang-xiangwen/qmem-4d-toric-threshold"
+license: MIT
+abstract: >-
+  This release accompanies the manuscript on the quantum memory threshold and
+  the exact cold-phase lifetime exponent of the four-dimensional toric code.
+  It includes the manuscript and its LaTeX source, finite-size numerical
+  records and verification code, and Lean proofs of two Appendix A lemmas.
+  The manuscript, original figures, and numerical records are licensed under
+  CC BY 4.0. The author's original software, including the Lean sources, is
+  licensed under MIT.
+message: >-
+  For the theoretical results, cite the manuscript by Xiangwen Wang.
+  For the software or archived observations, cite this version of the research
+  materials using its Zenodo version DOI when available.

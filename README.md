@@ -69,3 +69,9 @@ lake env leanchecker PaperA.DecoderAgreement
 ```
 
 From the repository root, `python code/replay.py --check-release` checks the distributed files against [RELEASE.sha256](RELEASE.sha256). It checks the bytes of PDFs, the ZIP archive and the historical source and reference files as distributed. Other text files use LF line endings for fingerprinting.
+
+## Citation and reuse
+
+For the theoretical results, cite Xiangwen Wang, *A sharp quantum memory threshold and the exact cold-phase lifetime exponent of the four-dimensional toric code*, manuscript dated 28 November 2026. For the numerical records or software, cite the version you used and include its Zenodo version DOI when available. [Citation metadata](CITATION.cff)
+
+The manuscript, original figures, and numerical records are available under CC BY 4.0. The author's Python, C, and Lean sources, including the figure scripts, are available under MIT. The same division applies inside the native replay archive. [License terms and scope](LICENSE.md)
