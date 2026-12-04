@@ -1,0 +1,131 @@
+module
+
+public import Lean
+public import Lean.Replay
+import all Lean.Util.CollectAxioms
+
+open Lean
+
+def owningModule (env : Environment) (name : Name) : Option Name :=
+  (env.getModuleIdxFor? name).map fun idx => env.header.moduleNames[idx.toNat]!
+
+def projectModule (name : Name) : Bool := name == "PaperA".toName || "PaperA".toName.isPrefixOf name
+
+def shortName (name : Name) : String := (name.toString.splitOn ".").getLast!
+
+def readLines (path : System.FilePath) : IO (List String) := do
+  return ((← IO.FS.readFile path).splitOn "\n").map (fun line => line.trimAscii.toString)
+    |>.filter (fun line => !line.isEmpty)
+
+def resolveAnchors (env : Environment) (anchors : List String) : IO (Array Name × Nat) := do
+  let mut byTail : Std.HashMap String (List Name) := {}
+  for (name, idx) in env.const2ModIdx do
+    if projectModule env.header.moduleNames[idx.toNat]! && "PaperA".toName.isPrefixOf name then
+      let tail := shortName name
+      byTail := byTail.insert tail (name :: byTail.getD tail [])
+  let mut resolved := #[]
+  let mut missing := 0
+  for line in anchors do
+    let [label, raw] := line.splitOn "\t" | throw <| IO.userError s!"Invalid anchor row {line}"
+    let query := raw.toName
+    let candidates :=
+      if (env.find? query).isSome then [query]
+      else if raw.contains '.' then []
+      else byTail.getD raw []
+    match candidates with
+    | [name] =>
+      if let some owner := owningModule env name then
+        let kind := match env.find? name with
+          | some (.thmInfo _) => "theorem"
+          | some (.axiomInfo _) => "axiom"
+          | _ => "other"
+        IO.println s!"ANCHOR\t{label}\t{raw}\t{name}\t{owner}\t{kind}"
+        resolved := resolved.push name
+      else
+        IO.println s!"ANCHOR_MISSING\t{label}\t{raw}\tno module"
+        missing := missing + 1
+    | xs =>
+      IO.println s!"ANCHOR_MISSING\t{label}\t{raw}\t{xs}"
+      missing := missing + 1
+  return (resolved, missing)
+
+def collectReplay
+    (env : Environment) (roots : Array Name) :
+    IO (Std.HashMap Name ConstantInfo × NameSet × NameSet) := do
+  let mut seen : NameSet := {}
+  let mut outside : NameSet := {}
+  let mut modules : NameSet := {}
+  let mut selected : Std.HashMap Name ConstantInfo := {}
+  let mut pending := roots
+  while let some name := pending.back? do
+    pending := pending.pop
+    if seen.contains name then continue
+    seen := seen.insert name
+    let some owner := owningModule env name
+      | throw <| IO.userError s!"No owning module for dependency {name}"
+    if !projectModule owner then
+      outside := outside.insert owner
+      continue
+    let some info := env.find? name
+      | throw <| IO.userError s!"Dependency {name} has no constant information"
+    if info.isUnsafe || info.isPartial then
+      throw <| IO.userError s!"Unsafe or partial project dependency {name}"
+    modules := modules.insert owner
+    selected := selected.insert name info
+    for used in info.getUsedConstantsAsSet do
+      pending := pending.push used
+    if let .inductInfo val := info then
+      for peer in val.all do
+        pending := pending.push peer
+  return (selected, outside, modules)
+
+public unsafe def main (args : List String) : IO UInt32 := do
+  let [moduleFile, anchorFile, typeFile] := args
+    | throw <| IO.userError "Usage: modules.txt anchors.tsv types.tsv"
+  Lean.initSearchPath (← Lean.findSysroot)
+  let modules ← readLines moduleFile
+  let imports : Array Import := (modules.map fun x => { module := x.toName }).toArray
+  let anchors ← readLines anchorFile
+  IO.println s!"IMPORT_START\t{modules.length}"
+  let env ← Lean.importModules imports {} (level := .private)
+  let env := env.setExporting false
+  let (resolved, missing) ← resolveAnchors env anchors
+  if missing != 0 then
+    IO.println s!"MISSING_COUNT\t{missing}"
+    return 1
+  let roots := (resolved.foldl (init := ({} : NameSet)) (·.insert ·)).toArray
+  let types ← readLines typeFile
+  let mut expected : Std.HashMap String String := {}
+  for row in types.drop 1 do
+    let [name, fingerprint] := row.splitOn "\t"
+      | throw <| IO.userError s!"Invalid declaration fingerprint row {row}"
+    if expected.contains name then
+      throw <| IO.userError s!"Duplicate fingerprint for {name}"
+    expected := expected.insert name fingerprint
+  if expected.size != roots.size then
+    throw <| IO.userError "Unexpected number of declaration fingerprints"
+  for name in roots do
+    let some info := env.find? name
+      | throw <| IO.userError s!"Missing declaration {name}"
+    let actual := toString (hash info.type)
+    if expected[name.toString]? != some actual then
+      throw <| IO.userError s!"Changed declaration type for {name}"
+  IO.println s!"TYPES_OK\t{roots.size}"
+  let allowed : List Name := ["propext".toName, "Classical.choice".toName, "Quot.sound".toName]
+  let axioms := Lean.CollectAxioms.runM env do
+    roots.mapM fun name => Lean.CollectAxioms.collectAndGet (fun _ _ => none) name
+  for name in roots, used in axioms do
+    let extra := used.filter (fun ax => !allowed.contains ax)
+    if !extra.isEmpty then
+      throw <| IO.userError s!"Unexpected axioms for {name}: {extra}"
+  IO.println s!"AXIOMS_OK\t{roots.size}\t{allowed}"
+  let (selected, outside, paperModules) ← collectReplay env roots
+  let externalImports : Array Import := outside.toArray.map fun name => { module := name }
+  IO.println s!"REPLAY_START\t{selected.size}\t{paperModules.size}\t{externalImports.size}"
+  let base ← Lean.importModules externalImports {} (level := .private)
+  let checked ← base.toKernelEnv.replay selected
+  for name in roots do
+    if (checked.find? name).isNone then
+      throw <| IO.userError s!"Kernel replay did not restore {name}"
+  IO.println s!"KERNEL_OK\t{roots.size}\t{selected.size}\t{paperModules.size}"
+  return 0

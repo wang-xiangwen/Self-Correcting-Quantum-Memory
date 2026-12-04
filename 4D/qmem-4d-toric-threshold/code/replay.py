@@ -28,7 +28,8 @@ def release_hashes():
             raise ValueError(f"Invalid release entry: {name}")
         hashes[path] = digest
     required = (ROOT / "paper/main.pdf", ROOT / "paper/main.tex", CODE / "replay.py",
-                ARCHIVE, ROOT / "lean/PaperA/Targets.lean", ROOT / "lean/lake-manifest.json")
+                ARCHIVE, ROOT / "lean/claims.tsv", ROOT / "lean/source-map.tsv",
+                ROOT / "lean/verification/replay.log", ROOT / "lean/lake-manifest.json")
     if any(path not in hashes for path in required):
         raise ValueError("The release manifest is incomplete.")
     return hashes

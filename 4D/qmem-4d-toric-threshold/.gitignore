@@ -12,3 +12,4 @@ paper/*.out
 paper/*.fdb_latexmk
 paper/*.fls
 paper/mainNotes.bib
+paper/*.toc

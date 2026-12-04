@@ -1,0 +1,77 @@
+module
+
+public import Lean
+import all Lean.Util.CollectAxioms
+
+/-! Regenerate `types.tsv` and `axioms.tsv` from the anchors of a built
+workspace. The replay script then checks the kernel against these files. -/
+
+open Lean
+
+def projectModule (name : Name) : Bool := name == "PaperA".toName || "PaperA".toName.isPrefixOf name
+
+def shortName (name : Name) : String := (name.toString.splitOn ".").getLast!
+
+def readLines (path : System.FilePath) : IO (List String) := do
+  return ((← IO.FS.readFile path).splitOn "\n").map (fun line => line.trimAscii.toString)
+    |>.filter (fun line => !line.isEmpty)
+
+/-- The same anchor resolution as `replay.lean.in`, keeping each label. -/
+def resolveAnchors (env : Environment) (anchors : List String) : IO (Array (String × Name)) := do
+  let mut byTail : Std.HashMap String (List Name) := {}
+  for (name, idx) in env.const2ModIdx do
+    if projectModule env.header.moduleNames[idx.toNat]! && "PaperA".toName.isPrefixOf name then
+      let tail := shortName name
+      byTail := byTail.insert tail (name :: byTail.getD tail [])
+  let mut resolved := #[]
+  for line in anchors do
+    let [label, raw] := line.splitOn "\t" | throw <| IO.userError s!"Invalid anchor row {line}"
+    let query := raw.toName
+    let candidates :=
+      if (env.find? query).isSome then [query]
+      else if raw.contains '.' then []
+      else byTail.getD raw []
+    match candidates with
+    | [name] => resolved := resolved.push (label, name)
+    | xs => throw <| IO.userError s!"Unresolved anchor {label} {raw}: {xs}"
+  return resolved
+
+public unsafe def main (args : List String) : IO UInt32 := do
+  let [moduleFile, anchorFile, typeOut, axiomOut] := args
+    | throw <| IO.userError "Usage: modules.txt anchors.tsv types.tsv axioms.tsv"
+  Lean.initSearchPath (← Lean.findSysroot)
+  let modules ← readLines moduleFile
+  let imports : Array Import := (modules.map fun x => { module := x.toName }).toArray
+  let anchors ← readLines anchorFile
+  let env ← Lean.importModules imports {} (level := .private)
+  let env := env.setExporting false
+  let pairs ← resolveAnchors env anchors
+  let mut labels : Std.HashMap Name (Array String) := {}
+  for (label, name) in pairs do
+    let current := labels.getD name #[]
+    unless current.contains label do
+      labels := labels.insert name (current.push label)
+  let names := (labels.toArray.map (·.1)).qsort (fun a b => a.toString < b.toString)
+  let allowed : List Name := ["propext".toName, "Classical.choice".toName, "Quot.sound".toName]
+  let axioms := Lean.CollectAxioms.runM env do
+    names.mapM fun name => Lean.CollectAxioms.collectAndGet (fun _ _ => none) name
+  let mut typeRows := "Declaration\tTypeHash\n"
+  let mut axiomRows := "PaperLabels\tLeanDeclaration\tKind\tTransitiveAxioms\n"
+  for name in names, used in axioms do
+    let some info := env.find? name
+      | throw <| IO.userError s!"Missing declaration {name}"
+    let extra := used.filter (fun ax => !allowed.contains ax)
+    if !extra.isEmpty then
+      throw <| IO.userError s!"Unexpected axioms for {name}: {extra}"
+    let kind := match info with
+      | .thmInfo _ => "theorem"
+      | _ => "other"
+    let present := (allowed.filter (fun ax => used.contains ax)).map toString
+    let paperLabels := ", ".intercalate (labels.getD name #[]).toList
+    let axiomList := ", ".intercalate present
+    typeRows := typeRows ++ s!"{name}\t{hash info.type}\n"
+    axiomRows := axiomRows ++ s!"{paperLabels}\t{name}\t{kind}\t{axiomList}\n"
+  IO.FS.writeFile typeOut typeRows
+  IO.FS.writeFile axiomOut axiomRows
+  IO.println s!"FINGERPRINTS\t{names.size}"
+  return 0

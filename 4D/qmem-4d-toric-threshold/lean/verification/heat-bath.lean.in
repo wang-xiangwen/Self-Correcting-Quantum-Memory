@@ -1,0 +1,67 @@
+module
+
+import PaperA.NativeClassicalMessageLifetime
+import PaperA.NativeCodeIsometry
+import PaperA.NativeTorusMagneticCurvature
+
+open Filter PaperA.CompletePauliLift PaperA.Ising PaperA.Ising.Xi
+open PaperA.Ising.StaticWinding PaperA.LogicalFiber PaperA.LowTemperature PaperA.NativePauli
+open PaperA.Relay PaperA.Targets PaperA.ThermalFrameBridge
+open scoped Matrix Topology
+
+noncomputable section
+
+private def codeInput : NativeR1BPhysicalInputFamily := by
+  intro L _ hL
+  let V := Classical.choose (exists_nativeCodeIsometry hL)
+  have hV := Classical.choose_spec (exists_nativeCodeIsometry hL)
+  exact ⟨V, hV.1, hV.2, 0, Subalgebra.zero_mem _, Matrix.conjTranspose_zero⟩
+
+private def heatBathFamily : NativeLowTemperatureFamily :=
+  nativeMessageHeatBath codeInput 1 (by norm_num)
+
+private def coldPenalty : ℝ := max 1 (plusCriticalPenalty + 1)
+
+private theorem penaltyCold : plusCriticalPenalty < coldPenalty := by
+  unfold coldPenalty
+  exact lt_of_lt_of_le (lt_add_one _) (le_max_right _ _)
+
+private theorem penaltyPositive : 0 < coldPenalty := by
+  unfold coldPenalty
+  exact lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+
+private theorem tolerance : admissible (1 / 10) := by
+  norm_num [admissible, replacementThreshold]
+
+private theorem floorPositive : 0 < referenceRateFloor coldPenalty 1 :=
+  mul_pos zero_lt_one (PaperA.PairChainSurvival.gw_bounds _).1
+
+private theorem floorBound (L : ℕ) [NeZero L] (hL : 5 ≤ L) :
+    NativeHomogeneousBathFloor hL (heatBathFamily coldPenalty L hL) coldPenalty
+      (referenceRateFloor coldPenalty 1) := by
+  intro a s
+  exact native_reference_rate_floor hL
+    (correctionRepresentative hL (canonicalR1BFullData hL)) 0
+    penaltyPositive.le zero_lt_one s a
+
+/-- Theorem 3.1 for the complete native heat bath with cap one. -/
+theorem heatBathThreshold :
+    NativeThermalFrameThreshold heatBathFamily coldPenalty 1
+      (referenceRateFloor coldPenalty 1) (1 / 10) :=
+  native_thermal_frame_threshold heatBathFamily penaltyPositive zero_lt_one
+    floorPositive tolerance (fun _ _ _ => rfl) floorBound
+
+/-- Theorem 3.2 at the same fixed cold penalty, for either final readout. -/
+theorem heatBathExactExponent (readout : Readout) :
+    let hw := (paper_ordered_coupling penaltyCold).1
+    let decay := ordered_coupling_free_decay hw (paper_ordered_coupling penaltyCold).2
+    let ξ := nativeCorrelationLength hw decay
+    Tendsto (fun L : ℕ =>
+      Real.log ((nativeLowTemperatureLife heatBathFamily coldPenalty (1 / 10) readout L).toReal)
+        / (L : ℝ)) atTop (𝓝 (2 * ξ⁻¹)) := by
+  simpa only [one_mul] using
+    native_paper_exact_lifetime_exponent heatBathFamily penaltyCold zero_lt_one floorPositive
+      tolerance (fun _ _ _ => rfl) floorBound readout
+
+#print axioms heatBathThreshold
+#print axioms heatBathExactExponent
